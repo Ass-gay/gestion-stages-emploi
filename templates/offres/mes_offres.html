@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mes offres publiées | Gestion Stages & Emplois</title>
+
+    <style>
+        :root {
+            --primary: #37517e;
+            --primary-dark: #293e61;
+            --secondary: #47b2e4;
+            --light: #f4f7fc;
+            --white: #ffffff;
+            --text: #334155;
+            --muted: #718096;
+            --border: #e4ebf4;
+            --success: #16a36a;
+            --danger: #dc3545;
+            --warning: #f59e0b;
+            --shadow: 0 12px 35px rgba(55, 81, 126, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 3px 15px rgba(35, 57, 91, 0.04);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1600px;
+            min-height: 76px;
+            margin: auto;
+            padding: 12px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary);
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--secondary);
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+
+        .brand-name span {
+            display: block;
+            margin-top: 3px;
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-home,
+        .btn-create {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 17px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .btn-home {
+            color: var(--primary);
+            background: #eef4fb;
+        }
+
+        .btn-home:hover {
+            background: #e1eaf7;
+        }
+
+        .btn-create {
+            color: white;
+            background: var(--secondary);
+        }
+
+        .btn-create:hover {
+            background: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        /* Messages Django */
+        .messages-container {
+            width: min(1180px, 100%);
+            margin: 20px auto 0;
+            padding: 0 25px;
+        }
+
+        .messages-container .alert,
+        .messages-container .message,
+        .messages-container .success,
+        .messages-container .error,
+        .messages-container .warning {
+            margin-bottom: 10px;
+            padding: 13px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .messages-container .success {
+            color: #0f5132;
+            background: #d1e7dd;
+            border: 1px solid #a3cfbb;
+        }
+
+        .messages-container .error {
+            color: #842029;
+            background: #f8d7da;
+            border: 1px solid #f5c2c7;
+        }
+
+        .messages-container .warning {
+            color: #664d03;
+            background: #fff3cd;
+            border: 1px solid #ffecb5;
+        }
+
+        /* Contenu */
+        .page-container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 35px 40px 55px;
+        }
+
+        .breadcrumb {
+            margin-bottom: 23px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: var(--muted);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--secondary);
+        }
+
+        .breadcrumb strong {
+            color: var(--primary);
+        }
+
+        /* En-tête de la page */
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 28px;
+        }
+
+        .heading-label {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 10px;
+            color: var(--primary);
+            font-size: clamp(26px, 3vw, 34px);
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .heading-icon {
+            flex-shrink: 0;
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            background: #e5f5fc;
+            border-radius: 20px;
+            font-size: 34px;
+        }
+
+        /* Bandeau statistique */
+        .summary-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 23px 26px;
+            background: linear-gradient(
+                120deg,
+                var(--primary-dark),
+                var(--primary)
+            );
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .summary-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .summary-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            font-size: 25px;
+        }
+
+        .summary-info h2 {
+            margin: 0 0 6px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .summary-info p {
+            margin: 0;
+            color: #dce8f7;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .summary-count {
+            flex-shrink: 0;
+            color: white;
+            font-size: 35px;
+            font-weight: 800;
+        }
+
+        /* Liste des offres */
+        .list-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .list-heading h2 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .list-heading span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .offer-card {
+            min-width: 0;
+            overflow: hidden;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: 0 5px 18px rgba(55, 81, 126, 0.035);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .offer-top {
+            padding: 23px 23px 18px;
+        }
+
+        .offer-title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .offer-title {
+            margin: 0;
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .offer-type {
+            display: inline-flex;
+            flex-shrink: 0;
+            align-items: center;
+            padding: 6px 10px;
+            color: #176b94;
+            background: #e5f5fc;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .offer-description {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .offer-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            padding: 17px 23px;
+            background: #fafcff;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .detail-icon {
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .detail-item small {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .offer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 13px;
+            padding: 17px 23px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .status::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: currentColor;
+            border-radius: 50%;
+        }
+
+        .status-open {
+            color: #117847;
+            background: #e5f7ed;
+        }
+
+        .status-closed {
+            color: #a12631;
+            background: #fde9eb;
+        }
+
+        .status-other {
+            color: #8a5b08;
+            background: #fff4dc;
+        }
+
+        .offer-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 12px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .btn-edit {
+            color: var(--primary);
+            background: #edf2fa;
+        }
+
+        .btn-edit:hover {
+            color: white;
+            background: var(--primary);
+        }
+
+        .btn-delete {
+            color: var(--danger);
+            background: #fff0f1;
+            border-color: #f8d7da;
+        }
+
+        .btn-delete:hover {
+            color: white;
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* Aucune offre */
+        .empty-state {
+            padding: 55px 25px;
+            background: var(--white);
+            border: 1px dashed #cbd7e8;
+            border-radius: 17px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            background: #e9f7fd;
+            border-radius: 22px;
+            font-size: 34px;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 10px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .empty-state p {
+            max-width: 440px;
+            margin: 0 auto 23px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* Pied de page */
+        .page-footer {
+            padding: 22px 15px;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .page-footer strong {
+            color: var(--primary);
+        }
+
+        /* Tablettes */
+        @media (max-width: 850px) {
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-container {
+                padding: 12px 15px;
+            }
+
+            .brand-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .brand-name {
+                font-size: 16px;
+            }
+
+            .nav-actions {
+                gap: 6px;
+            }
+
+            .btn-home,
+            .btn-create {
+                padding: 10px 11px;
+                font-size: 10px;
+            }
+
+            .page-container {
+                width: 100%;
+                padding: 20px 13px 30px;
+            }
+
+            .messages-container {
+                padding: 0 15px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .heading-icon {
+                width: 52px;
+                height: 52px;
+                border-radius: 15px;
+                font-size: 25px;
+            }
+
+            .summary-card {
+                padding: 20px 17px;
+            }
+
+            .summary-count {
+                font-size: 28px;
+            }
+
+            .summary-info {
+                gap: 11px;
+            }
+
+            .summary-icon {
+                width: 43px;
+                height: 43px;
+                font-size: 21px;
+            }
+
+            .offer-top {
+                padding: 20px 17px 16px;
+            }
+
+            .offer-title-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .offer-details {
+                padding: 16px 17px;
+                gap: 15px 10px;
+            }
+
+            .offer-bottom {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 16px 17px;
+            }
+
+            .offer-actions {
+                width: 100%;
+            }
+
+            .btn-action {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .brand-name {
+                font-size: 14px;
+            }
+
+            .brand-name span {
+                font-size: 10px;
+            }
+
+            .btn-home,
+            .btn-create {
+                padding: 9px;
+                font-size: 9px;
+            }
+
+            .offer-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Messages Django -->
+    <div class="messages-container">
+        {% include "messages.html" %}
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="{% url 'accueil' %}" class="brand">
+                <span class="brand-icon">💼</span>
+
+                <span class="brand-name">
+                    GestionStages
+                    <span>Stages & Emplois</span>
+                </span>
+            </a>
+
+            <div class="nav-actions">
+                <a href="{% url 'espace_prive' %}" class="btn-home">
+                    ← Mon espace
+                </a>
+
+                <a href="{% url 'creer_offre' %}" class="btn-create">
+                    + Publier une offre
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <!-- Fil d'Ariane -->
+        <div class="breadcrumb">
+            <a href="{% url 'accueil' %}">Accueil</a>
+            &nbsp; / &nbsp;
+            <a href="{% url 'espace_prive' %}">Mon espace</a>
+            &nbsp; / &nbsp;
+            <strong>Mes offres publiées</strong>
+        </div>
+
+        <!-- En-tête -->
+        <section class="page-heading">
+
+            <div>
+                <span class="heading-label">Espace entreprise</span>
+
+                <h1>Mes offres publiées</h1>
+
+                <p>
+                    Gérez vos offres de stage et d'emploi depuis un seul espace.
+                    Modifiez vos annonces ou supprimez celles qui ne sont plus nécessaires.
+                </p>
+            </div>
+
+            <div class="heading-icon" aria-hidden="true">
+                🏢
+            </div>
+
+        </section>
+
+        <!-- Résumé -->
+        <section class="summary-card">
+
+            <div class="summary-info">
+                <div class="summary-icon" aria-hidden="true">📋</div>
+
+                <div>
+                    <h2>Votre espace de recrutement</h2>
+                    <p>Retrouvez ici toutes les offres que vous avez publiées.</p>
+                </div>
+            </div>
+
+            <div class="summary-count">
+                {{ offres|length }}
+            </div>
+
+        </section>
+
+        <!-- Liste des offres -->
+        <section aria-labelledby="offers-heading">
+
+            <div class="list-heading">
+                <h2 id="offers-heading">Toutes mes offres</h2>
+
+                <span>
+                    {{ offres|length }} offre(s) publiée(s)
+                </span>
+            </div>
+
+            {% if offres %}
+
+                <div class="offers-grid">
+
+                    {% for offre in offres %}
+
+                        <article class="offer-card">
+
+                            <div class="offer-top">
+
+                                <div class="offer-title-row">
+
+                                    <h3 class="offer-title">
+                                        {{ offre.titre }}
+                                    </h3>
+
+                                    <span class="offer-type">
+                                        {{ offre.type_offre|default:"Offre" }}
+                                    </span>
+
+                                </div>
+
+                                <p class="offer-description">
+                                    {{ offre.description|truncatewords:30 }}
+                                </p>
+
+                            </div>
+
+                            <div class="offer-details">
+
+                                <div class="detail-item">
+                                    <span class="detail-icon" aria-hidden="true">📍</span>
+
+                                    <div>
+                                        <small>Lieu</small>
+                                        <strong>
+                                            {{ offre.lieu|default:"Non précisé" }}
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <div class="detail-item">
+                                    <span class="detail-icon" aria-hidden="true">📅</span>
+
+                                    <div>
+                                        <small>Date limite</small>
+                                        <strong>
+                                            {{ offre.date_limite|date:"d/m/Y"|default:"Non précisée" }}
+                                        </strong>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="offer-bottom">
+
+                                <div>
+                                    {% if offre.statut == "ouverte" %}
+                                        <span class="status status-open">
+                                            Ouverte
+                                        </span>
+                                    {% elif offre.statut == "fermee" %}
+                                        <span class="status status-closed">
+                                            Fermée
+                                        </span>
+                                    {% else %}
+                                        <span class="status status-other">
+                                            {{ offre.statut|capfirst }}
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="offer-actions">
+
+                                    <a
+                                        href="{% url 'modifier_offre' offre.id %}"
+                                        class="btn-action btn-edit"
+                                    >
+                                        ✏️ Modifier
+                                    </a>
+
+                                    <a
+                                        href="{% url 'supprimer_offre' offre.id %}"
+                                        class="btn-action btn-delete"
+                                    >
+                                        🗑️ Supprimer
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <div class="empty-icon" aria-hidden="true">📂</div>
+
+                    <h3>Aucune offre publiée pour le moment</h3>
+
+                    <p>
+                        Vous n'avez pas encore publié d'offre de stage ou d'emploi.
+                        Créez votre première annonce pour commencer à recevoir des candidatures.
+                    </p>
+
+                    <a href="{% url 'creer_offre' %}" class="btn-create">
+                        + Publier ma première offre
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
+        © {% now "Y" %} <strong>Gestion Stages & Emplois</strong>.
+        Tous droits réservés.
+    </footer>
+
+</body>
+</html>

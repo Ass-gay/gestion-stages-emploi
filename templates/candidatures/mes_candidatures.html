@@ -1,0 +1,866 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mes candidatures | GestionStages Emploi</title>
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS du thème -->
+    <link href="{% static 'arsha/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'arsha/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+    <link href="{% static 'arsha/assets/css/main.css' %}" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #37517e;
+            --secondary: #47b2e4;
+            --background: #f5f8fc;
+            --text: #444444;
+            --muted: #6c757d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Roboto", sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: "Jost", sans-serif;
+        }
+
+        a {
+            transition: all 0.25s ease;
+        }
+
+        /* Navigation */
+        #header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 997;
+            background: var(--primary);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+            font-family: "Jost", sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            line-height: 1.05;
+        }
+
+        .brand:hover {
+            color: #fff;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--secondary);
+            border-radius: 12px;
+            font-size: 22px;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 3px;
+            color: var(--secondary);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .nav-links .account-link {
+            padding: 11px 20px;
+            background: var(--secondary);
+            border-radius: 30px;
+            color: white;
+        }
+
+        .nav-links .account-link:hover {
+            background: #31a6d8;
+        }
+
+        /* Contenu principal : largeur optimisée */
+        .page-content {
+            width: 100%;
+            padding: 135px 0 70px;
+            min-height: 85vh;
+        }
+
+        .page-content > .container {
+            width: 100%;
+            max-width: 100%;
+            padding-left: 35px;
+            padding-right: 35px;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        /* En-tête de la page */
+        .page-header {
+            padding: 35px 40px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #ffffff 0%, #edf7ff 100%);
+            border: 1px solid #e3edf8;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(55, 81, 126, 0.05);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: #258db9;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 10px;
+            color: var(--primary);
+            font-size: 38px;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* Statistiques */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            width: 100%;
+            margin-bottom: 35px;
+            padding: 30px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+            padding: 25px;
+            background: #fff;
+            border: 1px solid #e7edf5;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(55, 81, 126, 0.04);
+        }
+
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(55, 81, 126, 0.09);
+        }
+
+        .stat-icon {
+            width: 53px;
+            height: 53px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #e8f7fd;
+            color: #239bcb;
+            font-size: 24px;
+        }
+
+        .stat-icon.yellow {
+            background: #fff5dc;
+            color: #d99a18;
+        }
+
+        .stat-icon.green {
+            background: #e3f8ed;
+            color: #1c9c60;
+        }
+
+        .stat-number {
+            margin: 0 0 4px;
+            color: var(--primary);
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Liste */
+
+    .liste-section {
+        padding: 35px;
+        background: #ffffff;
+        border: 1px solid #e5edf7;
+        border-radius: 18px;
+    }
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .total-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 30px;
+            background: #e2f5fc;
+            color: #1685b0;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .application-card {
+            width: 100%;
+            padding: 30px;
+            margin-bottom: 24px;
+            border-radius: 16px;
+        }
+
+        .application-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(55, 81, 126, 0.09);
+        }
+
+        .application-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .offer-title {
+            margin: 0 0 8px;
+            color: var(--primary);
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .offer-type {
+            display: inline-block;
+            padding: 6px 11px;
+            background: #e4f7fd;
+            border-radius: 6px;
+            color: #1685b0;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .application-date {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .application-date i {
+            color: var(--secondary);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            padding: 20px 0;
+            border-top: 1px solid #edf1f6;
+            border-bottom: 1px solid #edf1f6;
+        }
+
+        .detail-label {
+            display: block;
+            margin-bottom: 7px;
+            color: #8995a7;
+            font-size: 12px;
+        }
+
+        .detail-value {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #46566e;
+            font-size: 14px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-value i {
+            color: var(--secondary);
+            font-size: 17px;
+        }
+
+        .application-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .status-label {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status.soumise {
+            background: #e0edff;
+            color: #2459b5;
+        }
+
+        .status.en_etude {
+            background: #fff1d2;
+            color: #95620c;
+        }
+
+        .status.acceptee {
+            background: #dff7e9;
+            color: #167548;
+        }
+
+        .status.refusee {
+            background: #ffe5e5;
+            color: #b42323;
+        }
+
+        /* État vide */
+        .empty-state {
+            padding: 55px 25px;
+            text-align: center;
+            background: #fff;
+            border: 1px solid #e7edf5;
+            border-radius: 16px;
+            box-shadow: 0 5px 22px rgba(55, 81, 126, 0.045);
+        }
+
+        .empty-icon {
+            width: 85px;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            background: #e8f7fd;
+            color: var(--secondary);
+            border-radius: 50%;
+            font-size: 38px;
+        }
+
+        .empty-state h2 {
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .empty-state p {
+            max-width: 500px;
+            margin: 0 auto 25px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .btn-primary-custom,
+        .btn-secondary-custom {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 19px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .btn-primary-custom {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary-custom {
+            background: #fff;
+            color: var(--primary);
+            border: 1px solid #dce5f0;
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .page-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        /* Messages Django */
+        .messages-container {
+            margin-bottom: 22px;
+        }
+
+        /* Pied de page */
+        .site-footer {
+            padding: 25px 0;
+            background: var(--primary);
+            color: #fff;
+            text-align: center;
+        }
+
+        .site-footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .site-footer span {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 767px) {
+            .page-content {
+                padding-top: 145px;
+                padding-bottom: 45px;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            #header .container {
+                align-items: flex-start !important;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                width: 100%;
+                flex-wrap: wrap;
+                gap: 12px 18px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 18px;
+            }
+
+            .application-card {
+                padding: 19px;
+            }
+
+            .application-top {
+                flex-direction: column;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .application-status {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .section-heading h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <header id="header">
+        <div class="container d-flex align-items-center justify-content-between py-3">
+
+            <a href="{% url 'accueil' %}" class="brand">
+                <span class="brand-icon">
+                    <i class="bi bi-briefcase-fill"></i>
+                </span>
+
+                <span>
+                    GestionStages
+                    <small>Emploi</small>
+                </span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'accueil' %}">Accueil</a>
+                <a href="{% url 'liste_offres' %}">Offres</a>
+                <a href="{% url 'accueil' %}#entreprises">Entreprises</a>
+                <a href="{% url 'accueil' %}#about">À propos</a>
+                <a href="{% url 'accueil' %}#contact">Contact</a>
+                <a href="{% url 'espace_prive' %}" class="account-link">
+                    <i class="bi bi-person-circle me-1"></i>
+                    Mon espace
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="container">
+
+            <!-- Titre -->
+            <section class="page-header">
+                <span class="eyebrow">
+                    <i class="bi bi-briefcase"></i>
+                    Espace candidat
+                </span>
+
+                <h1>Mes candidatures</h1>
+
+                <p>
+                    Retrouvez vos candidatures et suivez leur évolution
+                    depuis un seul espace.
+                </p>
+            </section>
+
+            <!-- Messages de confirmation -->
+            <div class="messages-container">
+                {% include "messages.html" %}
+            </div>
+
+            {% if candidatures %}
+
+                <!-- Statistiques calculées à partir des candidatures disponibles -->
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-send"></i>
+                        </div>
+
+                        <div>
+                            <p class="stat-number">{{ candidatures|length }}</p>
+                            <p class="stat-label">Candidature{{ candidatures|length|pluralize }}</p>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon yellow">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+
+                        <div>
+                            <p class="stat-number">
+                                {% with nb_en_cours=0 %}
+                                    {% for candidature in candidatures %}
+                                        {% if candidature.statut == "soumise" or candidature.statut == "en_etude" %}
+                                            <span class="visually-hidden">Candidature en cours</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endwith %}
+                                <span id="count-pending">—</span>
+                            </p>
+                            <p class="stat-label">En attente ou en examen</p>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+
+                        <div>
+                            <p class="stat-number" id="count-accepted">—</p>
+                            <p class="stat-label">Candidatures acceptées</p>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- Liste des candidatures -->
+                <section class="liste-section">
+                    <div class="section-heading">
+                        <h2>Historique de mes candidatures</h2>
+
+                        <span class="total-badge">
+                            {{ candidatures|length }} au total
+                        </span>
+                    </div>
+
+                    {% for candidature in candidatures %}
+
+                        <article class="application-card">
+
+                            <div class="application-top">
+                                <div>
+                                    <span class="offer-type">
+                                        <i class="bi bi-briefcase me-1"></i>
+                                        {{ candidature.offre.get_type_offre_display }}
+                                    </span>
+
+                                    <h3 class="offer-title mt-3">
+                                        {{ candidature.offre.titre }}
+                                    </h3>
+                                </div>
+
+                                <div class="application-date">
+                                    <i class="bi bi-calendar3"></i>
+                                    Postulé le
+                                    {{ candidature.date_candidature|date:"d/m/Y à H:i" }}
+                                </div>
+                            </div>
+
+                            <div class="details-grid">
+
+                                <div>
+                                    <span class="detail-label">Entreprise</span>
+
+                                    <span class="detail-value">
+                                        <i class="bi bi-building"></i>
+                                        {{ candidature.offre.entreprise.nom_entreprise }}
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span class="detail-label">Lieu de travail</span>
+
+                                    <span class="detail-value">
+                                        <i class="bi bi-geo-alt"></i>
+                                        {{ candidature.offre.lieu }}
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <span class="detail-label">Date limite de l'offre</span>
+
+                                    <span class="detail-value">
+                                        <i class="bi bi-calendar-event"></i>
+                                        {{ candidature.offre.date_limite|date:"d/m/Y" }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <div class="application-status">
+                                <span class="status-label">
+                                    <i class="bi bi-activity me-1"></i>
+                                    État de ma candidature
+                                </span>
+
+                                <span class="status {{ candidature.statut }}">
+                                    {% if candidature.statut == "acceptee" %}
+                                        <i class="bi bi-check-circle-fill"></i>
+                                    {% elif candidature.statut == "refusee" %}
+                                        <i class="bi bi-x-circle-fill"></i>
+                                    {% elif candidature.statut == "en_etude" %}
+                                        <i class="bi bi-hourglass-split"></i>
+                                    {% else %}
+                                        <i class="bi bi-send-fill"></i>
+                                    {% endif %}
+
+                                    {{ candidature.get_statut_display }}
+                                </span>
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+                </section>
+
+                <!-- Calcul des statistiques côté navigateur -->
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const cards = document.querySelectorAll(".application-card");
+
+                        let pending = 0;
+                        let accepted = 0;
+
+                        cards.forEach(function (card) {
+                            const status = card.querySelector(".status");
+
+                            if (!status) {
+                                return;
+                            }
+
+                            if (
+                                status.classList.contains("soumise") ||
+                                status.classList.contains("en_etude")
+                            ) {
+                                pending++;
+                            }
+
+                            if (status.classList.contains("acceptee")) {
+                                accepted++;
+                            }
+                        });
+
+                        const pendingCounter = document.getElementById("count-pending");
+                        const acceptedCounter = document.getElementById("count-accepted");
+
+                        if (pendingCounter) {
+                            pendingCounter.textContent = pending;
+                        }
+
+                        if (acceptedCounter) {
+                            acceptedCounter.textContent = accepted;
+                        }
+                    });
+                </script>
+
+
+            {% else %}
+
+                <!-- Aucune candidature -->
+                <section class="empty-state">
+                    <div class="empty-icon">
+                        <i class="bi bi-folder2-open"></i>
+                    </div>
+
+                    <h2>Vous n'avez pas encore postulé</h2>
+
+                    <p>
+                        Votre prochaine opportunité professionnelle vous attend.
+                        Consultez les offres de stage et d'emploi disponibles
+                        et envoyez votre première candidature.
+                    </p>
+
+                    <a href="{% url 'liste_offres' %}" class="btn-primary-custom">
+                        <i class="bi bi-search"></i>
+                        Découvrir les offres
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </section>
+
+            {% endif %}
+
+            <!-- Actions -->
+            <div class="page-actions">
+                <a href="{% url 'espace_prive' %}" class="btn-secondary-custom">
+                    <i class="bi bi-arrow-left"></i>
+                    Retour à mon espace
+                </a>
+
+                <a href="{% url 'liste_offres' %}" class="btn-primary-custom">
+                    <i class="bi bi-search"></i>
+                    Explorer les offres
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; {% now "Y" %}
+                <span>GestionStages Emploi</span>.
+                Tous droits réservés.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{% static 'arsha/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+</html>

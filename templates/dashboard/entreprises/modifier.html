@@ -1,0 +1,167 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Modifier l'entreprise | GestionStagesEmploi{% endblock %}
+
+{% block page_title %}Modifier une entreprise{% endblock %}
+
+{% block page_description %}
+Modifiez les informations de l'entreprise sélectionnée.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-card {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 30px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        color: #334155;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .form-group input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 14px;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        outline: none;
+        font-size: 13px;
+    }
+
+    .form-group input:focus {
+        border-color: #7C3AED;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, .1);
+    }
+
+    .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group.full-width {
+            grid-column: auto;
+        }
+
+        .form-card {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h2 style="margin-top:0; color:#0F172A;">
+        <i class="bi bi-building-gear" style="color:#7C3AED;"></i>
+        Informations de l'entreprise
+    </h2>
+
+    <p style="color:#64748B; font-size:13px; margin-bottom:28px;">
+        Modifiez les informations ci-dessous, puis enregistrez les changements.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="form-group full-width">
+                <label for="nom_entreprise">Nom de l'entreprise *</label>
+                <input
+                    type="text"
+                    id="nom_entreprise"
+                    name="nom_entreprise"
+                    value="{{ entreprise.nom_entreprise }}"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="secteur">Secteur d'activité *</label>
+                <input
+                    type="text"
+                    id="secteur"
+                    name="secteur"
+                    value="{{ entreprise.secteur }}"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="telephone">Téléphone</label>
+                <input
+                    type="tel"
+                    id="telephone"
+                    name="telephone"
+                    value="{{ entreprise.telephone }}"
+                    maxlength="20"
+                >
+            </div>
+
+            <div class="form-group full-width">
+                <label for="adresse">Adresse *</label>
+                <input
+                    type="text"
+                    id="adresse"
+                    name="adresse"
+                    value="{{ entreprise.adresse }}"
+                    maxlength="200"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-circle"></i>
+                Enregistrer les modifications
+            </button>
+
+            <a href="{% url 'gestion_entreprises' %}"
+               class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i>
+                Annuler
+            </a>
+
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

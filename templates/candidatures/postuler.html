@@ -1,0 +1,449 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Postuler à une offre | GestionStages Emploi</title>
+
+    <!-- Polices et icônes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS du thème Arsha -->
+    <link href="{% static 'arsha/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'arsha/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+    <link href="{% static 'arsha/assets/css/main.css' %}" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #37517e;
+            --secondary: #47b2e4;
+            --background: #f5f8fc;
+            --text: #444444;
+        }
+
+        body {
+            font-family: "Roboto", sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: "Jost", sans-serif;
+        }
+
+        /* En-tête */
+        #header {
+            background: var(--primary);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 997;
+        }
+
+        #header .logo {
+            color: #fff;
+            font-size: 25px;
+            font-weight: 700;
+            text-decoration: none;
+            line-height: 1.1;
+        }
+
+        #header .logo small {
+            display: block;
+            color: var(--secondary);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--secondary);
+            border-radius: 12px;
+            color: white;
+            font-size: 22px;
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: var(--secondary);
+        }
+
+        .navbar .account-link {
+            background: var(--secondary);
+            padding: 10px 22px;
+            border-radius: 30px;
+            color: white;
+        }
+
+        .navbar .account-link:hover {
+            background: #31a6d8;
+            color: white;
+        }
+
+        /* Contenu principal */
+        .application-section {
+            padding: 150px 0 80px;
+            min-height: 80vh;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-heading h1 {
+            color: var(--primary);
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .page-heading p {
+            color: #6c757d;
+            font-size: 16px;
+        }
+
+        /* Carte de candidature */
+        .application-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 35px;
+            border: 1px solid #e5edf7;
+            box-shadow: 0 8px 30px rgba(55, 81, 126, 0.08);
+        }
+
+        .offer-summary {
+            background: #f0f8fd;
+            border-left: 4px solid var(--secondary);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .offer-summary h2 {
+            color: var(--primary);
+            font-size: 26px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .offer-type {
+            display: inline-block;
+            background: #dff5fc;
+            color: #087ca7;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .offer-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 25px;
+            margin-top: 20px;
+        }
+
+        .offer-info span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #53657e;
+            font-size: 14px;
+        }
+
+        .offer-info i {
+            color: var(--secondary);
+            font-size: 17px;
+        }
+
+        .form-heading {
+            color: var(--primary);
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-description {
+            color: #6c757d;
+            margin-bottom: 25px;
+        }
+
+        /* Champs générés par Django */
+        .application-form p {
+            margin-bottom: 22px;
+        }
+
+        .application-form label {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .application-form input,
+        .application-form textarea,
+        .application-form select {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #dce4ef;
+            border-radius: 8px;
+            background: #fff;
+            color: #444;
+            font: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .application-form textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        .application-form input:focus,
+        .application-form textarea:focus,
+        .application-form select:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(71, 178, 228, 0.15);
+        }
+
+        .application-form .helptext {
+            display: block;
+            margin-top: 6px;
+            color: #6c757d;
+            font-size: 13px;
+        }
+
+        .application-form ul.errorlist {
+            color: #dc3545;
+            padding-left: 20px;
+            margin: 5px 0 10px;
+        }
+
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--secondary);
+            border: 0;
+            border-radius: 8px;
+            color: white;
+            padding: 13px 24px;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 22px;
+        }
+
+        .btn-back:hover {
+            color: var(--secondary);
+        }
+
+        /* Pied de page */
+        .site-footer {
+            background: var(--primary);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        .site-footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .site-footer span {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 767px) {
+            .application-section {
+                padding: 125px 0 50px;
+            }
+
+            .page-heading h1 {
+                font-size: 30px;
+            }
+
+            .application-card {
+                padding: 22px;
+            }
+
+            .offer-summary {
+                padding: 18px;
+            }
+
+            .offer-summary h2 {
+                font-size: 22px;
+            }
+
+            .navbar {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- En-tête du site -->
+    <header id="header">
+        <div class="container d-flex align-items-center justify-content-between py-3">
+
+            <a href="{% url 'accueil' %}" class="logo d-flex align-items-center gap-2">
+                <span class="brand-icon">
+                    <i class="bi bi-briefcase-fill"></i>
+                </span>
+
+                <span>
+                    GestionStages
+                    <small>Emploi</small>
+                </span>
+            </a>
+
+            <nav class="navbar d-flex align-items-center gap-4">
+                <a href="{% url 'accueil' %}">Accueil</a>
+                <a href="{% url 'liste_offres' %}" class="active">Offres</a>
+                <a href="{% url 'accueil' %}#entreprises">Entreprises</a>
+                <a href="{% url 'accueil' %}#about">À propos</a>
+                <a href="{% url 'accueil' %}#contact">Contact</a>
+                <a href="{% url 'mes_candidatures' %}" class="account-link">
+                    Mon espace
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="application-section">
+        <div class="container">
+
+            <div class="page-heading">
+                <h1>Candidatez à cette offre</h1>
+                <p>Valorisez votre profil et donnez une nouvelle dimension à votre carrière.</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-9 col-xl-8">
+
+                    <div class="application-card">
+
+                        <!-- Résumé de l'offre -->
+                        <div class="offer-summary">
+
+                            <span class="offer-type">
+                                <i class="bi bi-briefcase me-1"></i>
+                                {{ offre.get_type_offre_display }}
+                            </span>
+
+                            <h2>{{ offre.titre }}</h2>
+
+                            <div class="offer-info">
+                                <span>
+                                    <i class="bi bi-building"></i>
+                                    {{ offre.entreprise.nom_entreprise }}
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-geo-alt"></i>
+                                    {{ offre.lieu }}
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-calendar-event"></i>
+                                    Date limite :
+                                    {{ offre.date_limite|date:"d/m/Y" }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- Messages de confirmation et d'erreur -->
+                        {% include "messages.html" %}
+
+                        <!-- Formulaire de candidature -->
+                        <h3 class="form-heading">
+                            <i class="bi bi-envelope-paper me-2"></i>
+                            Votre candidature
+                        </h3>
+
+                        <p class="form-description">
+                            Présentez votre motivation et expliquez pourquoi votre profil correspond à cette offre.
+                        </p>
+
+                        <form method="POST" class="application-form">
+                            {% csrf_token %}
+
+                            {{ formulaire.as_p }}
+
+                            <button type="submit" class="btn-submit">
+                                Envoyer ma candidature
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </form>
+
+                        <a href="{% url 'liste_offres' %}" class="btn-back">
+                            <i class="bi bi-arrow-left"></i>
+                            Retour aux offres
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                &copy; {% now "Y" %}
+                <span>GestionStages Emploi</span>.
+                Tous droits réservés.
+            </p>
+        </div>
+    </footer>
+
+    <script src="{% static 'arsha/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+</html>

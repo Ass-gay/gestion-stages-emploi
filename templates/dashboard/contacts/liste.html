@@ -1,0 +1,645 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Messages de contact | GestionStagesEmploi{% endblock %}
+
+{% block page_title %}Messages de contact{% endblock %}
+
+{% block page_description %}
+Consultez et gérez les messages reçus depuis votre site.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contacts-page {
+        max-width: 1500px;
+        margin: 0 auto;
+    }
+
+    .contacts-page * {
+        box-sizing: border-box;
+    }
+
+    .contacts-page .contacts-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .contacts-page .contacts-title {
+        font-size: 25px;
+        font-weight: 800;
+        color: #1E293B;
+        margin: 0 0 8px;
+    }
+
+    .contacts-page .contacts-description {
+        font-size: 13px;
+        color: #64748B;
+        margin: 0;
+    }
+
+    .contacts-page .total-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 16px;
+        border-radius: 12px;
+        background: #EDE9FE;
+        color: #6D28D9;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .contacts-page .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin-bottom: 26px;
+    }
+
+    .contacts-page .stat-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.035);
+    }
+
+    .contacts-page .stat-label {
+        color: #64748B;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0 0 12px;
+    }
+
+    .contacts-page .stat-number {
+        font-size: 30px;
+        line-height: 1;
+        font-weight: 800;
+        color: #1E293B;
+        margin: 0;
+    }
+
+    .contacts-page .stat-icon {
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        font-size: 23px;
+    }
+
+    .contacts-page .icon-purple {
+        color: #7C3AED;
+        background: #EDE9FE;
+    }
+
+    .contacts-page .icon-orange {
+        color: #D97706;
+        background: #FEF3C7;
+    }
+
+    .contacts-page .icon-green {
+        color: #059669;
+        background: #D1FAE5;
+    }
+
+    .contacts-page .panel {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        margin-bottom: 24px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.035);
+    }
+
+    .contacts-page .panel-body {
+        padding: 24px;
+    }
+
+    .contacts-page .filters-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr) auto;
+        gap: 16px;
+        align-items: end;
+    }
+
+    .contacts-page .field-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .contacts-page .field-control {
+        width: 100%;
+        height: 44px;
+        border: 1px solid #CBD5E1;
+        border-radius: 9px;
+        padding: 0 13px;
+        background: #FFFFFF;
+        color: #1E293B;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .contacts-page .field-control:focus {
+        border-color: #8B5CF6;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, .12);
+    }
+
+    .contacts-page .filter-actions {
+        display: flex;
+        gap: 9px;
+    }
+
+    .contacts-page .btn-contact {
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        padding: 0 15px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: .2s;
+    }
+
+    .contacts-page .btn-search {
+        background: #7C3AED;
+        color: #FFFFFF;
+    }
+
+    .contacts-page .btn-search:hover {
+        background: #6D28D9;
+    }
+
+    .contacts-page .btn-reset {
+        background: #FFFFFF;
+        color: #475569;
+        border-color: #CBD5E1;
+    }
+
+    .contacts-page .btn-reset:hover {
+        background: #F8FAFC;
+    }
+
+    .contacts-page .panel-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 21px 24px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .contacts-page .panel-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: #1E293B;
+        margin: 0;
+    }
+
+    .contacts-page .table-count {
+        color: #64748B;
+        font-size: 12px;
+    }
+
+    .contacts-page .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .contacts-page .contacts-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    .contacts-page .contacts-table th {
+        padding: 15px 20px;
+        background: #F8FAFC;
+        color: #64748B;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .7px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .contacts-page .contacts-table td {
+        padding: 18px 20px;
+        border-top: 1px solid #F1F5F9;
+        color: #475569;
+        font-size: 12px;
+        vertical-align: middle;
+    }
+
+    .contacts-page .contacts-table tbody tr:hover {
+        background: #FAF9FF;
+    }
+
+    .contacts-page .sender-name {
+        color: #1E293B;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .contacts-page .sender-email {
+        color: #64748B;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .contacts-page .subject-text {
+        color: #334155;
+        font-weight: 600;
+        min-width: 100px;
+    }
+
+    .contacts-page .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .contacts-page .status-pending {
+        background: #FEF3C7;
+        color: #92400E;
+    }
+
+    .contacts-page .status-done {
+        background: #D1FAE5;
+        color: #065F46;
+    }
+
+    .contacts-page .empty-state {
+        text-align: center;
+        padding: 55px 20px !important;
+    }
+
+    .contacts-page .empty-icon {
+        width: 60px;
+        height: 60px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 15px;
+        border-radius: 18px;
+        background: #F1F5F9;
+        color: #94A3B8;
+        font-size: 26px;
+    }
+
+    .contacts-page .empty-title {
+        font-size: 15px;
+        font-weight: 800;
+        color: #334155;
+        margin: 0 0 7px;
+    }
+
+    .contacts-page .empty-description {
+        color: #64748B;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .contacts-page .alert-contact {
+        padding: 14px 16px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+
+    .contacts-page .alert-success {
+        background: #D1FAE5;
+        color: #065F46;
+    }
+
+    .contacts-page .alert-error,
+    .contacts-page .alert-danger {
+        background: #FEE2E2;
+        color: #991B1B;
+    }
+
+    .contacts-page .alert-warning {
+        background: #FEF3C7;
+        color: #92400E;
+    }
+
+    .contacts-page .alert-info {
+        background: #DBEAFE;
+        color: #1E40AF;
+    }
+
+    .btn-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    color: #7C3AED;
+    background: #F3E8FF;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-detail:hover {
+    color: #fff;
+    background: #7C3AED;
+}
+
+    @media (max-width: 1100px) {
+        .contacts-page .filters-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .contacts-page .filter-actions {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .contacts-page .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .contacts-page .stat-card {
+            padding: 19px;
+        }
+
+        .contacts-page .contacts-title {
+            font-size: 22px;
+        }
+
+        .contacts-page .filters-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .contacts-page .filter-actions {
+            grid-column: auto;
+        }
+
+        .contacts-page .btn-contact {
+            flex: 1;
+        }
+
+        .contacts-page .panel-body {
+            padding: 17px;
+        }
+
+        .contacts-page .panel-heading {
+            padding: 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contacts-page">
+
+    <div class="contacts-heading">
+        <div>
+            <h2 class="contacts-title">Messages de contact</h2>
+            <p class="contacts-description">
+                Consultez et gérez les messages reçus depuis votre site.
+            </p>
+        </div>
+
+        <span class="total-badge">
+            <i class="bi bi-envelope-fill"></i>
+            {{ total_contacts }} message{{ total_contacts|pluralize }}
+        </span>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert-contact alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div>
+                <p class="stat-label">Total des messages</p>
+                <h3 class="stat-number">{{ total_contacts }}</h3>
+            </div>
+            <div class="stat-icon icon-purple">
+                <i class="bi bi-envelope-paper-fill"></i>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div>
+                <p class="stat-label">En attente</p>
+                <h3 class="stat-number">{{ contacts_en_attente }}</h3>
+            </div>
+            <div class="stat-icon icon-orange">
+                <i class="bi bi-clock-history"></i>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div>
+                <p class="stat-label">Messages traités</p>
+                <h3 class="stat-number">{{ contacts_traites }}</h3>
+            </div>
+            <div class="stat-icon icon-green">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <div class="panel-body">
+            <form method="get" class="filters-grid">
+
+                <div>
+                    <label for="q" class="field-label">
+                        Rechercher un message
+                    </label>
+                    <input
+                        type="search"
+                        name="q"
+                        id="q"
+                        class="field-control"
+                        placeholder="Nom, e-mail, sujet ou contenu..."
+                        value="{{ recherche }}"
+                    >
+                </div>
+
+                <div>
+                    <label for="statut" class="field-label">
+                        État du message
+                    </label>
+                    <select name="statut" id="statut" class="field-control">
+                        <option value="">Tous les messages</option>
+                        <option value="en_attente"
+                            {% if statut == 'en_attente' %}selected{% endif %}>
+                            En attente
+                        </option>
+                        <option value="traites"
+                            {% if statut == 'traites' %}selected{% endif %}>
+                            Traités
+                        </option>
+                    </select>
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="btn-contact btn-search">
+                        <i class="bi bi-search"></i>
+                        Rechercher
+                    </button>
+
+                    <a href="{% url 'gestion_contacts' %}"
+                       class="btn-contact btn-reset">
+                        Effacer
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                <i class="bi bi-inbox-fill" style="color:#7C3AED;"></i>
+                Liste des messages
+            </h3>
+
+            <span class="table-count">
+                {{ contacts|length }} résultat{{ contacts|length|pluralize }}
+            </span>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="contacts-table">
+                <thead>
+                    <tr>
+                        <th>Expéditeur</th>
+                        <th>Sujet</th>
+                        <th>Date de réception</th>
+                        <th>État</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for contact in contacts %}
+                        <tr>
+                            <td>
+                                <div class="sender-name">{{ contact.nom }}</div>
+                                <div class="sender-email">{{ contact.email }}</div>
+                            </td>
+
+                            <td>
+                                <div class="subject-text">{{ contact.sujet }}</div>
+                            </td>
+
+                            <td>
+                                {{ contact.date_envoi|date:"d/m/Y à H:i" }}
+                            </td>
+
+                            <td>
+                                {% if contact.traite %}
+                                    <span class="status-badge status-done">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Traité
+                                    </span>
+                                {% else %}
+                                    <span class="status-badge status-pending">
+                                        <i class="bi bi-clock-fill"></i>
+                                        En attente
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-start;">
+
+                                    <a href="{% url 'detail_contact' contact.id %}" class="btn-detail">
+                                        <i class="bi bi-eye"></i>
+                                        Voir le message
+                                    </a>
+
+                                    {% if not contact.traite %}
+                                        <form method="post"
+                                            action="{% url 'traiter_contact' contact.id %}"
+                                            onsubmit="return confirm('Voulez-vous marquer ce message comme traité ?');">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit"
+                                                    style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;background:#D1FAE5;color:#065F46;border:0;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">
+
+                                                <i class="bi bi-check-circle"></i>
+                                                Marquer comme traité
+                                            </button>
+
+                                        </form>
+                                    {% else %}
+                                        <span style="font-size:12px;color:#059669;font-weight:600;">
+                                            <i class="bi bi-check-circle-fill"></i>
+                                            Déjà traité
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="bi bi-envelope-open"></i>
+                                </div>
+
+                                <h4 class="empty-title">
+                                    Aucun message trouvé
+                                </h4>
+
+                                <p class="empty-description">
+                                    Aucun message ne correspond à votre recherche.
+                                </p>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

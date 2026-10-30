@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Candidatures reçues | Gestion Stages & Emplois</title>
+
+    <style>
+        :root {
+            --primary: #37517e;
+            --primary-dark: #293e61;
+            --secondary: #47b2e4;
+            --light: #f4f7fc;
+            --white: #ffffff;
+            --text: #334155;
+            --muted: #718096;
+            --border: #e4ebf4;
+            --success: #16a36a;
+            --warning: #d97706;
+            --danger: #dc3545;
+            --shadow: 0 10px 30px rgba(55, 81, 126, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 3px 15px rgba(35, 57, 91, 0.04);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1600px;
+            min-height: 76px;
+            margin: auto;
+            padding: 12px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary);
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--secondary);
+            color: white;
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .brand-name span {
+            display: block;
+            margin-top: 4px;
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 17px;
+            color: white;
+            background: var(--secondary);
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        /* Contenu */
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 35px 40px 55px;
+        }
+
+        .breadcrumb {
+            margin-bottom: 23px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .breadcrumb strong {
+            color: var(--primary);
+        }
+
+        /* En-tête */
+        .page-hero {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 32px;
+            color: white;
+            background: linear-gradient(
+                120deg,
+                var(--primary-dark),
+                var(--primary)
+            );
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .page-hero::after {
+            content: "";
+            position: absolute;
+            top: -105px;
+            right: 80px;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-label {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #aee8ff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .page-hero h1 {
+            margin: 0 0 12px;
+            font-size: clamp(25px, 3vw, 34px);
+            letter-spacing: -0.6px;
+        }
+
+        .page-hero p {
+            max-width: 650px;
+            margin: 0;
+            color: #e0e9f6;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .hero-icon {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+            width: 82px;
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 22px;
+            font-size: 36px;
+        }
+
+        /* Statistiques */
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 32px 0 17px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .section-heading p {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .summary-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+            padding: 20px 17px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(55, 81, 126, 0.035);
+        }
+
+        .summary-icon {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9f7fd;
+            border-radius: 13px;
+            font-size: 21px;
+        }
+
+        .summary-icon.orange {
+            background: #fff4dc;
+        }
+
+        .summary-icon.green {
+            background: #e5f8ed;
+        }
+
+        .summary-icon.red {
+            background: #feecef;
+        }
+
+        .summary-label {
+            margin-bottom: 7px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .summary-number {
+            color: var(--primary);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        /* Liste */
+        .list-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 35px 0 18px;
+        }
+
+        .list-heading h2 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 21px;
+        }
+
+        .total-badge {
+            padding: 8px 12px;
+            color: var(--primary);
+            background: #e8f3ff;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* Carte candidature */
+        .application-card {
+            overflow: hidden;
+            margin-bottom: 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: 0 5px 18px rgba(55, 81, 126, 0.035);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .application-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .application-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 23px 25px;
+            background: #fbfdff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .offer-title {
+            margin: 0 0 8px;
+            color: var(--primary);
+            font-size: 19px;
+            line-height: 1.4;
+        }
+
+        .application-date {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 8px 12px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .soumise {
+            color: #1d4ed8;
+            background: #dbeafe;
+        }
+
+        .en_etude {
+            color: #92400e;
+            background: #fef3c7;
+        }
+
+        .acceptee {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .refusee {
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        .application-body {
+            padding: 25px;
+        }
+
+        .student-section {
+            margin-bottom: 24px;
+        }
+
+        .subheading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 17px;
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .subheading-icon {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9f7fd;
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .student-info {
+            min-width: 0;
+            padding: 14px 15px;
+            background: #f8fafc;
+            border: 1px solid #edf1f7;
+            border-radius: 10px;
+        }
+
+        .info-label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .info-value {
+            overflow-wrap: anywhere;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        /* Modifier le statut */
+        .status-panel {
+            margin-top: 24px;
+            padding: 20px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .status-panel h3 {
+            margin: 0 0 15px;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .status-form {
+            display: flex;
+            align-items: flex-end;
+            gap: 13px;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-group select {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            color: var(--text);
+            background: white;
+            border: 1px solid #d6dfeb;
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .form-group select:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(71, 178, 228, 0.15);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 12px 17px;
+            color: white;
+            background: var(--primary);
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-1px);
+        }
+
+        /* Lettre de motivation */
+        .motivation-section {
+            margin-top: 25px;
+        }
+
+        .motivation-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 13px;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .motivation-letter {
+            padding: 18px;
+            color: #475569;
+            background: #f8fafc;
+            border-left: 4px solid var(--secondary);
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.9;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        .no-letter {
+            padding: 15px;
+            color: var(--muted);
+            background: #f8fafc;
+            border: 1px dashed #d6dfeb;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        /* Aucune candidature */
+        .empty-state {
+            padding: 55px 25px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            background: #e9f7fd;
+            border-radius: 22px;
+            font-size: 32px;
+        }
+
+        .empty-state h2 {
+            margin: 0 0 12px;
+            color: var(--primary);
+            font-size: 22px;
+        }
+
+        .empty-state p {
+            max-width: 480px;
+            margin: 0 auto 20px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Messages Django */
+        .messages-container {
+            margin-bottom: 20px;
+        }
+
+        .messages-container .alert,
+        .messages-container .message,
+        .messages-container .success,
+        .messages-container .error {
+            margin-bottom: 10px;
+            padding: 13px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .messages-container .success {
+            color: #0f5132;
+            background: #d1e7dd;
+            border: 1px solid #a3cfbb;
+        }
+
+        .messages-container .error {
+            color: #842029;
+            background: #f8d7da;
+            border: 1px solid #f5c2c7;
+        }
+
+        .messages-container .warning {
+            color: #664d03;
+            background: #fff3cd;
+            border: 1px solid #ffecb5;
+        }
+
+        .messages-container .info {
+            color: #084298;
+            background: #cfe2ff;
+            border: 1px solid #b6d4fe;
+        }
+
+        /* Retour à l'espace */
+        .bottom-actions {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 30px;
+        }
+
+        .btn-secondary {
+            color: var(--primary);
+            background: white;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            color: white;
+            background: var(--primary);
+        }
+
+        /* Pied de page */
+        .footer {
+            padding: 22px 15px;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+        .footer strong {
+            color: var(--primary);
+        }
+
+        /* Tablettes */
+        @media (max-width: 900px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-container {
+                padding: 12px 15px;
+            }
+
+            .brand-name {
+                font-size: 15px;
+            }
+
+            .brand-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .nav-link {
+                padding: 10px 12px;
+                font-size: 11px;
+            }
+
+            .container {
+                padding: 22px 13px 35px;
+            }
+
+            .page-hero {
+                align-items: flex-start;
+                flex-direction: column-reverse;
+                gap: 17px;
+                padding: 24px 20px;
+                border-radius: 15px;
+            }
+
+            .hero-icon {
+                width: 57px;
+                height: 57px;
+                border-radius: 15px;
+                font-size: 26px;
+            }
+
+            .page-hero h1 {
+                font-size: 25px;
+            }
+
+            .page-hero p {
+                font-size: 13px;
+            }
+
+            .summary-grid {
+                gap: 10px;
+            }
+
+            .summary-card {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+                padding: 14px;
+            }
+
+            .summary-number {
+                font-size: 23px;
+            }
+
+            .application-header {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 19px;
+            }
+
+            .application-body {
+                padding: 19px;
+            }
+
+            .student-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .status-form {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .status-form .btn {
+                width: 100%;
+            }
+
+            .bottom-actions .btn {
+                width: 100%;
+            }
+
+            .list-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="{% url 'accueil' %}" class="brand">
+                <span class="brand-icon">💼</span>
+
+                <span class="brand-name">
+                    GestionStages
+                    <span>Stages & Emplois</span>
+                </span>
+            </a>
+
+            <div class="nav-actions">
+                <a href="{% url 'espace_prive' %}" class="nav-link">
+                    ← Mon espace
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Messages Django -->
+        <div class="messages-container">
+            {% include "messages.html" %}
+        </div>
+
+        <!-- Fil d'Ariane -->
+        <div class="breadcrumb">
+            Accueil &nbsp; / &nbsp; Mon espace &nbsp; / &nbsp;
+            <strong>Candidatures reçues</strong>
+        </div>
+
+        <!-- En-tête -->
+        <section class="page-hero">
+            <div class="hero-content">
+                <span class="hero-label">Espace entreprise</span>
+
+                <h1>Candidatures reçues</h1>
+
+                <p>
+                    Consultez les profils des candidats, examinez leurs lettres
+                    de motivation et mettez à jour le statut de chaque candidature
+                    pour suivre efficacement vos recrutements.
+                </p>
+            </div>
+
+            <div class="hero-icon" aria-hidden="true">📨</div>
+        </section>
+
+        <!-- Statistiques -->
+        <section aria-labelledby="stats-title">
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="stats-title">Vue d'ensemble</h2>
+                    <p>Suivez l'état des candidatures reçues pour vos offres.</p>
+                </div>
+            </div>
+
+            <div class="summary-grid">
+
+                <article class="summary-card">
+                    <div class="summary-icon">📨</div>
+                    <div>
+                        <div class="summary-label">Total des candidatures</div>
+                        <div class="summary-number">{{ candidatures|length }}</div>
+                    </div>
+                </article>
+
+                <article class="summary-card">
+                    <div class="summary-icon orange">⏳</div>
+                    <div>
+                        <div class="summary-label">En attente / soumises</div>
+                        <div class="summary-number">
+                            {% with compteur=0 %}
+                                {{ compteur }}
+                            {% endwith %}
+                        </div>
+                    </div>
+                </article>
+
+                <article class="summary-card">
+                    <div class="summary-icon green">✓</div>
+                    <div>
+                        <div class="summary-label">Candidatures acceptées</div>
+                        <div class="summary-number">
+                            {% with compteur=0 %}
+                                {{ compteur }}
+                            {% endwith %}
+                        </div>
+                    </div>
+                </article>
+
+                <article class="summary-card">
+                    <div class="summary-icon red">✕</div>
+                    <div>
+                        <div class="summary-label">Candidatures refusées</div>
+                        <div class="summary-number">
+                            {% with compteur=0 %}
+                                {{ compteur }}
+                            {% endwith %}
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Liste des candidatures -->
+        <section aria-labelledby="applications-title">
+
+            <div class="list-heading">
+                <div>
+                    <h2 id="applications-title">Liste des candidatures</h2>
+                    <p class="section-heading" style="margin: 7px 0 0;">
+                        Consultez chaque dossier et gérez son statut.
+                    </p>
+                </div>
+
+                <span class="total-badge">
+                    {{ candidatures|length }} candidature(s)
+                </span>
+            </div>
+
+            {% if candidatures %}
+
+                {% for candidature in candidatures %}
+
+                    <article class="application-card">
+
+                        <!-- En-tête de la candidature -->
+                        <div class="application-header">
+
+                            <div>
+                                <h3 class="offer-title">
+                                    {{ candidature.offre.titre }}
+                                </h3>
+
+                                <div class="application-date">
+                                    📅 Déposée le
+                                    {{ candidature.date_candidature|date:"d/m/Y à H:i" }}
+                                </div>
+                            </div>
+
+                            <span class="status {{ candidature.statut }}">
+                                {{ candidature.get_statut_display }}
+                            </span>
+
+                        </div>
+
+                        <div class="application-body">
+
+                            <!-- Informations de l'étudiant -->
+                            <section class="student-section">
+
+                                <h3 class="subheading">
+                                    <span class="subheading-icon">👨‍🎓</span>
+                                    Informations du candidat
+                                </h3>
+
+                                <div class="student-grid">
+
+                                    <div class="student-info">
+                                        <span class="info-label">Nom d'utilisateur</span>
+                                        <div class="info-value">
+                                            {{ candidature.etudiant.utilisateur.username }}
+                                        </div>
+                                    </div>
+
+                                    <div class="student-info">
+                                        <span class="info-label">Formation</span>
+                                        <div class="info-value">
+                                            {{ candidature.etudiant.formation }}
+                                        </div>
+                                    </div>
+
+                                    <div class="student-info">
+                                        <span class="info-label">Niveau d'études</span>
+                                        <div class="info-value">
+                                            {{ candidature.etudiant.niveau }}
+                                        </div>
+                                    </div>
+
+                                    <div class="student-info">
+                                        <span class="info-label">Établissement</span>
+                                        <div class="info-value">
+                                            {{ candidature.etudiant.etablissement }}
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </section>
+
+                            <!-- Modification du statut -->
+                            <section class="status-panel">
+
+                                <h3>⚙️ Gestion de la candidature</h3>
+
+                                <form
+                                    method="post"
+                                    action="{% url 'modifier_statut_candidature' candidature.id %}"
+                                    class="status-form"
+                                >
+                                    {% csrf_token %}
+
+                                    <div class="form-group">
+                                        <label for="statut-{{ candidature.id }}">
+                                            Nouveau statut
+                                        </label>
+
+                                        <select
+                                            name="statut"
+                                            id="statut-{{ candidature.id }}"
+                                            required
+                                        >
+                                            {% for valeur, libelle in statuts_candidature %}
+                                                <option
+                                                    value="{{ valeur }}"
+                                                    {% if candidature.statut == valeur %}selected{% endif %}
+                                                >
+                                                    {{ libelle }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <button type="submit" class="btn">
+                                        ✓ Enregistrer le statut
+                                    </button>
+                                </form>
+
+                            </section>
+
+                            <!-- Lettre de motivation -->
+                            <section class="motivation-section">
+
+                                <h3>
+                                    <span aria-hidden="true">📝</span>
+                                    Lettre de motivation
+                                </h3>
+
+                                {% if candidature.lettre_motivation %}
+                                    <div class="motivation-letter">{{ candidature.lettre_motivation }}</div>
+                                {% else %}
+                                    <div class="no-letter">
+                                        Aucune lettre de motivation n'a été fournie.
+                                    </div>
+                                {% endif %}
+
+                            </section>
+
+                        </div>
+                    </article>
+
+                {% endfor %}
+
+            {% else %}
+
+                <section class="empty-state">
+
+                    <div class="empty-icon">📭</div>
+
+                    <h2>Aucune candidature reçue</h2>
+
+                    <p>
+                        Vous n'avez pas encore reçu de candidature pour vos offres.
+                        Dès qu'un étudiant postulera, son dossier apparaîtra ici.
+                    </p>
+
+                    <a href="{% url 'liste_offres' %}" class="btn">
+                        Consulter les offres
+                    </a>
+
+                </section>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Retour à l'espace privé -->
+        <div class="bottom-actions">
+            <a href="{% url 'espace_prive' %}" class="btn btn-secondary">
+                ← Retour à mon espace
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+        © {% now "Y" %}
+        <strong>Gestion Stages & Emplois</strong>.
+        Tous droits réservés.
+    </footer>
+
+</body>
+</html>

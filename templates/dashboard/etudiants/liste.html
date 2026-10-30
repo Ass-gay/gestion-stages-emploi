@@ -1,0 +1,357 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Gestion des étudiants | GestionStagesEmploi{% endblock %}
+
+{% block page_title %}Gestion des étudiants{% endblock %}
+
+{% block page_description %}
+Consultez et recherchez les étudiants inscrits sur la plateforme.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stats-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px;
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        margin-bottom: 24px;
+    }
+
+    .stats-label {
+        color: #64748B;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .stats-number {
+        color: #0F172A;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .stats-icon {
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        background: #EDE9FE;
+        color: #7C3AED;
+        border-radius: 14px;
+        font-size: 25px;
+    }
+
+    .panel {
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .panel-header {
+        padding: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .panel-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: #0F172A;
+    }
+
+    .search-form {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .search-input {
+        min-width: 240px;
+        padding: 11px 14px;
+        border: 1px solid #CBD5E1;
+        border-radius: 9px;
+        outline: none;
+        font: inherit;
+        font-size: 12px;
+    }
+
+    .search-input:focus {
+        border-color: #7C3AED;
+        box-shadow: 0 0 0 3px #EDE9FE;
+    }
+
+    .btn-search {
+        border: 0;
+        border-radius: 9px;
+        padding: 11px 16px;
+        background: #7C3AED;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .students-table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+    }
+
+    .students-table th {
+        padding: 15px 20px;
+        text-align: left;
+        background: #F8FAFC;
+        color: #64748B;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: .7px;
+    }
+
+    .students-table td {
+        padding: 17px 20px;
+        border-top: 1px solid #F1F5F9;
+        font-size: 12px;
+        color: #334155;
+    }
+
+    .students-table tbody tr:hover {
+        background: #FAF9FF;
+    }
+
+    .student-name {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-weight: 700;
+        color: #0F172A;
+    }
+
+    .student-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        background: #EDE9FE;
+        color: #6D28D9;
+        font-weight: 800;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        background: #EDE9FE;
+        color: #6D28D9;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .empty-state {
+        padding: 45px 20px;
+        text-align: center;
+        color: #64748B;
+    }
+
+    .empty-state i {
+        display: block;
+        font-size: 34px;
+        margin-bottom: 12px;
+        color: #A78BFA;
+    }
+
+    .table-footer {
+        padding: 16px 22px;
+        border-top: 1px solid #E2E8F0;
+        color: #64748B;
+        font-size: 12px;
+    }
+
+    .action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    }
+
+    .btn-action {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        font-size: 15px;
+        transition: 0.2s;
+    }
+
+    .btn-view {
+        background: #EDE9FE;
+        color: #7C3AED;
+    }
+
+    .btn-edit {
+        background: #DBEAFE;
+        color: #2563EB;
+    }
+
+    .btn-delete {
+        background: #FEE2E2;
+        color: #DC2626;
+    }
+
+    .btn-action:hover {
+        transform: translateY(-2px);
+        filter: brightness(0.96);
+    }
+
+    @media (max-width: 600px) {
+        .panel-header {
+            align-items: stretch;
+        }
+
+        .search-form {
+            width: 100%;
+        }
+
+        .search-input {
+            min-width: 0;
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="stats-card">
+    <div>
+        <div class="stats-label">Nombre total d'étudiants</div>
+        <div class="stats-number">{{ etudiants|length }}</div>
+    </div>
+
+    <div class="stats-icon">
+        <i class="bi bi-people-fill"></i>
+    </div>
+</div>
+
+<div class="panel">
+
+    <div class="panel-header">
+        <div class="panel-title">
+            <i class="bi bi-mortarboard-fill" style="color:#7C3AED;"></i>
+            Liste des étudiants
+        </div>
+
+        <form method="get" class="search-form">
+            <input
+                type="search"
+                name="q"
+                class="search-input"
+                placeholder="Rechercher un étudiant..."
+                value="{{ request.GET.q }}"
+            >
+
+            <button type="submit" class="btn-search">
+                <i class="bi bi-search"></i>
+                Rechercher
+            </button>
+        </form>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="students-table">
+            <thead>
+                <tr>
+                    <th>Étudiant</th>
+                    <th>Formation</th>
+                    <th>Niveau</th>
+                    <th>Établissement</th>
+                    <th>E-mail</th>
+                    <th>Actions</th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for etudiant in etudiants %}
+                <tr>
+                    <td>
+                        <div class="student-name">
+                            <div class="student-avatar">
+                                {{ etudiant.utilisateur.username|first|upper }}
+                            </div>
+
+                            {{ etudiant.utilisateur.username }}
+                        </div>
+                    </td>
+
+                    <td>{{ etudiant.formation }}</td>
+
+                    <td>
+                        <span class="badge">{{ etudiant.niveau }}</span>
+                    </td>
+
+                    <td>{{ etudiant.etablissement }}</td>
+
+                    <td>{{ etudiant.utilisateur.email|default:"Non renseigné" }}</td>
+
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{% url 'detail_etudiant' etudiant.id %}"
+                            class="btn-action btn-view"
+                            title="Voir les détails">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <a href="{% url 'modifier_etudiant' etudiant.id %}"
+                            class="btn-action btn-edit"
+                            title="Modifier l'étudiant">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+
+                            <a href="{% url 'supprimer_etudiant' etudiant.id %}"
+                            class="btn-action btn-delete"
+                            title="Supprimer l'étudiant">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <i class="bi bi-people"></i>
+                            <strong>Aucun étudiant trouvé</strong>
+                            <p style="margin-top:8px;">
+                                Aucun résultat ne correspond à votre recherche.
+                            </p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-footer">
+        {{ etudiants|length }} étudiant(s) affiché(s)
+    </div>
+
+</div>
+
+{% endblock %}

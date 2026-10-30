@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>GestionStagesEmploi | Stages et emplois au Sénégal</title>
+
+  <meta name="description" content="Découvrez des offres de stage et d'emploi, postulez et suivez vos candidatures sur GestionStagesEmploi.">
+  <meta name="keywords" content="stages, emplois, recrutement, Sénégal, candidatures">
+
+  <!-- Favicons -->
+  <link href="{% static 'arsha/assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'arsha/assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'arsha/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'arsha/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'arsha/assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'arsha/assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'arsha/assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'arsha/assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="index-page">
+
+<header id="header" class="header d-flex align-items-center fixed-top">
+  <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+    <!-- Logo -->
+   <a href="{% url 'accueil' %}" class="logo d-flex align-items-center me-auto">
+    <span class="brand-mark">
+        <i class="bi bi-briefcase-fill"></i>
+    </span>
+
+    <span class="brand-text">
+        <span class="brand-title">GestionStages</span>
+        <span class="brand-highlight">Emploi</span>
+    </span>
+</a>
+
+    <!-- Navigation -->
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="{% url 'accueil' %}" class="active">Accueil</a></li>
+        <li><a href="#offres">Offres</a></li>
+        <li><a href="#entreprises">Entreprises</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+
+    <!-- Bouton principal -->
+    {% if user.is_authenticated %}
+      <a class="btn-getstarted" href="{% url 'espace_prive' %}">
+        Mon espace
+      </a>
+    {% else %}
+      <a class="btn-getstarted" href="{% url 'choix_inscription' %}">
+        Créer un compte
+      </a>
+    {% endif %}
+
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero section dark-background">
+
+    <div class="container">
+      <div class="row align-items-center">
+
+        <div class="col-lg-7">
+
+          <h1 data-aos="fade-up">
+            Trouvez votre prochain
+            <span>stage ou emploi</span>
+          </h1>
+
+          <p data-aos="fade-up" data-aos-delay="100">
+            GestionStagesEmploi vous accompagne dans votre recherche
+            d'opportunités professionnelles au Sénégal.
+            Découvrez des offres, postulez et construisez votre avenir.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3" data-aos="fade-up" data-aos-delay="200">
+
+            <a href="#offres" class="btn-get-started">
+              Découvrir les offres
+            </a>
+
+            <a href="{% url 'choix_inscription' %}" class="btn-watch-video">
+              <i class="bi bi-person-plus"></i>
+              Créer un compte
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="col-lg-5 text-center hero-image"
+            data-aos="zoom-out"
+            data-aos-delay="200">
+
+          <img
+            src="{% static 'arsha/assets/img/hero-candidat.png' %}"
+            alt="Jeune professionnel travaillant sur son ordinateur"
+            class="img-fluid"
+          >
+
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+  <!-- /Hero Section -->
+
+<!-- Pourquoi choisir GestionStagesEmploi -->
+<section id="avantages" class="advantages section">
+
+  <div class="container section-title" data-aos="fade-up">
+    <span class="section-subtitle">Nos avantages</span>
+    <h2>Pourquoi choisir GestionStagesEmploi ?</h2>
+    <p>
+      Toutes les opportunités pour construire votre avenir professionnel
+      et faciliter votre insertion dans le monde du travail.
+    </p>
+  </div>
+
+  <div class="container">
+    <div class="row gy-4">
+
+      <!-- Avantage Étudiants -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="advantage-card">
+
+          <div class="advantage-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+
+          <h3>Pour les étudiants</h3>
+
+          <p>
+            Trouvez des stages adaptés à votre formation, développez
+            vos compétences et préparez votre entrée dans le monde professionnel.
+          </p>
+
+          <a href="{% url 'choix_inscription' %}" class="advantage-link">
+            Commencer maintenant
+            <i class="bi bi-arrow-right"></i>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Avantage Entreprises -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="advantage-card">
+
+          <div class="advantage-icon">
+            <i class="bi bi-building"></i>
+          </div>
+
+          <h3>Pour les entreprises</h3>
+
+          <p>
+            Publiez vos offres de stage et d'emploi, présentez vos besoins
+            et trouvez des candidats motivés pour rejoindre vos équipes.
+          </p>
+
+          <a href="{% url 'choix_inscription' %}" class="advantage-link">
+            Rejoindre la plateforme
+            <i class="bi bi-arrow-right"></i>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Avantage Jeunes diplômés -->
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="advantage-card">
+
+          <div class="advantage-icon">
+            <i class="bi bi-rocket-takeoff-fill"></i>
+          </div>
+
+          <h3>Pour les jeunes diplômés</h3>
+
+          <p>
+            Explorez de nouvelles opportunités professionnelles,
+            valorisez votre profil et avancez vers vos objectifs de carrière.
+          </p>
+
+          <a href="{% url 'choix_inscription' %}" class="advantage-link">
+            Créer mon compte
+            <i class="bi bi-arrow-right"></i>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+<!-- /Pourquoi choisir GestionStagesEmploi -->
+
+<!-- Section Entreprises -->
+<section id="entreprises" class="entreprises section">
+
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <!-- Texte à gauche -->
+      <div class="col-lg-6" data-aos="fade-right">
+
+        <span class="entreprises-label">
+          <i class="bi bi-buildings"></i>
+          ESPACE ENTREPRISES
+        </span>
+
+        <h2>
+          Trouvez les talents qui feront
+          <span>grandir votre entreprise.</span>
+        </h2>
+
+        <p class="entreprises-description">
+          Simplifiez votre recrutement avec GestionStagesEmploi.
+          Publiez vos offres de stage et d'emploi, découvrez des profils
+          motivés et rapprochez-vous des talents dont votre organisation
+          a besoin.
+        </p>
+
+        <div class="entreprises-benefits">
+
+          <div class="entreprise-benefit">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Publiez vos offres de stage et d'emploi.</span>
+          </div>
+
+          <div class="entreprise-benefit">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Attirez des candidats motivés.</span>
+          </div>
+
+          <div class="entreprise-benefit">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Centralisez vos opportunités de recrutement.</span>
+          </div>
+
+        </div>
+
+        <a href="{% url 'choix_inscription' %}" class="entreprises-button">
+          Rejoindre la plateforme
+          <i class="bi bi-arrow-right"></i>
+        </a>
+
+      </div>
+
+      <!-- Illustration à droite -->
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="150">
+
+        <div class="entreprises-visual">
+
+          <div class="entreprises-visual-icon">
+            <i class="bi bi-building-check"></i>
+          </div>
+
+          <div class="entreprises-visual-content">
+            <span class="visual-small-title">VOTRE RECRUTEMENT</span>
+
+            <h3>Les bonnes opportunités commencent ici.</h3>
+
+            <p>
+              Connectez votre entreprise aux étudiants,
+              jeunes diplômés et professionnels de demain.
+            </p>
+          </div>
+
+          <div class="entreprises-visual-footer">
+            <div class="visual-footer-icon">
+              <i class="bi bi-people-fill"></i>
+            </div>
+
+            <div>
+              <strong>Les talents de demain</strong>
+              <span>Un avenir professionnel à construire ensemble.</span>
+            </div>
+          </div>
+
+          <div class="entreprises-decoration decoration-one"></div>
+          <div class="entreprises-decoration decoration-two"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>
+<!-- /Section Entreprises -->
+
+<!-- Section À propos -->
+<section id="apropos" class="about section">
+
+  <div class="container">
+
+    <!-- En-tête -->
+    <div class="container section-title" data-aos="fade-up">
+      <span class="about-label">QUI SOMMES-NOUS ?</span>
+      <h2>À propos de GestionStagesEmploi</h2>
+      <p>
+        Une plateforme pensée pour rapprocher les talents
+        des opportunités professionnelles au Sénégal.
+      </p>
+    </div>
+
+    <div class="row align-items-center gy-5">
+
+      <!-- Présentation -->
+      <div class="col-lg-6" data-aos="fade-right">
+
+        <div class="about-content">
+
+          <span class="about-subtitle">
+            Votre avenir professionnel commence ici
+          </span>
+
+          <h3>
+            Chaque talent mérite
+            <span>une opportunité.</span>
+          </h3>
+
+          <p>
+            GestionStagesEmploi est une plateforme dédiée à la mise en
+            relation des étudiants, des jeunes diplômés et des entreprises
+            à la recherche de nouveaux talents.
+          </p>
+
+          <p>
+            Notre objectif est de faciliter la découverte des offres de
+            stage et d'emploi, de simplifier les démarches de candidature
+            et de favoriser l'insertion professionnelle au Sénégal.
+          </p>
+
+          <a href="#offres" class="about-button">
+            Explorer les opportunités
+            <i class="bi bi-arrow-right"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- Mission, vision et valeurs -->
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="150">
+
+        <div class="about-features">
+
+          <!-- Mission -->
+          <div class="about-feature">
+
+            <div class="about-feature-icon">
+              <i class="bi bi-bullseye"></i>
+            </div>
+
+            <div>
+              <h4>Notre mission</h4>
+              <p>
+                Faciliter l'accès aux stages et aux emplois en aidant
+                les candidats à découvrir des opportunités adaptées
+                à leur parcours.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Vision -->
+          <div class="about-feature">
+
+            <div class="about-feature-icon">
+              <i class="bi bi-eye"></i>
+            </div>
+
+            <div>
+              <h4>Notre vision</h4>
+              <p>
+                Contribuer à un environnement où les talents et les
+                entreprises peuvent se rencontrer plus facilement.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Valeurs -->
+          <div class="about-feature">
+
+            <div class="about-feature-icon">
+              <i class="bi bi-heart"></i>
+            </div>
+
+            <div>
+              <h4>Nos valeurs</h4>
+              <p>
+                Promouvoir l'accessibilité, la confiance et l'égalité
+                des chances face aux opportunités professionnelles.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- /Section À propos -->
+
+  <!-- Offres récentes -->
+  <section id="offres" class="section">
+
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Offres récentes</h2>
+      <p>
+        Découvrez les dernières opportunités de stage et d'emploi
+        et trouvez celle qui correspond à votre profil.
+      </p>
+    </div>
+
+    <div class="container">
+
+      <div class="row gy-4">
+
+        {% for offre in offres_recentes %}
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up">
+
+            <div class="card h-100 border-0 shadow-sm p-4">
+
+              <div class="d-flex align-items-center justify-content-between mb-3">
+
+                {% if offre.type_offre == "stage" %}
+                  <span class="badge bg-info text-dark">Stage</span>
+                {% else %}
+                  <span class="badge bg-primary">Emploi</span>
+                {% endif %}
+
+                <span class="small text-muted">
+                  <i class="bi bi-calendar3"></i>
+                  {{ offre.date_publication|date:"d/m/Y" }}
+                </span>
+
+              </div>
+
+              <h4 class="mb-3">{{ offre.titre }}</h4>
+
+              <p class="text-muted">
+                {{ offre.description|truncatechars:120 }}
+              </p>
+
+              <div class="mb-3">
+                <p class="mb-2">
+                  <i class="bi bi-building"></i>
+                  {{ offre.entreprise.nom_entreprise }}
+                </p>
+
+                <p class="mb-0">
+                  <i class="bi bi-geo-alt"></i>
+                  {{ offre.lieu }}
+                </p>
+              </div>
+
+              <div class="mt-auto pt-3 border-top">
+                <a href="{% url 'liste_offres' %}"
+                   class="btn btn-outline-primary w-100">
+                  Découvrir les offres
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+
+            </div>
+
+          </div>
+
+        {% empty %}
+
+          <div class="col-12 text-center py-5">
+
+            <i class="bi bi-briefcase display-4 text-muted"></i>
+
+            <h4 class="mt-3">Aucune offre disponible pour le moment</h4>
+
+            <p class="text-muted">
+              Revenez bientôt pour découvrir de nouvelles opportunités.
+            </p>
+
+          </div>
+
+        {% endfor %}
+
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="{% url 'liste_offres' %}" class="btn btn-primary">
+          Voir toutes les offres
+          <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+  <!-- /Offres récentes -->
+
+<!-- Contact Section -->
+<section id="contact" class="contact section">
+
+  <!-- Titre de la section -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Contactez-nous</h2>
+    <p>
+      Une question, une suggestion ou besoin d'assistance ?
+      Notre équipe est à votre écoute.
+    </p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row gy-4">
+
+      <!-- Informations de contact -->
+      <div class="col-lg-5">
+
+        <div class="info-wrap">
+
+          <!-- Adresse -->
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
+            <i class="bi bi-geo-alt flex-shrink-0"></i>
+            <div>
+              <h3>Localisation</h3>
+              <p>Sénégal</p>
+            </div>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+            <i class="bi bi-telephone flex-shrink-0"></i>
+            <div>
+              <h3>Téléphone</h3>
+              <p>Contactez notre équipe</p>
+            </div>
+          </div>
+
+          <!-- E-mail -->
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+            <i class="bi bi-envelope flex-shrink-0"></i>
+            <div>
+              <h3>Adresse e-mail</h3>
+              <p>contact@gestionstagesemploi.sn</p>
+            </div>
+          </div>
+
+          <!-- Présentation -->
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="500">
+            <i class="bi bi-briefcase flex-shrink-0"></i>
+            <div>
+              <h3>Notre mission</h3>
+              <p>
+                Faciliter la mise en relation entre les étudiants,
+                les jeunes diplômés et les entreprises au Sénégal.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Formulaire de contact -->
+      <div class="col-lg-7">
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+        <form action="{% url 'contact' %}" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+
+          {% csrf_token %}
+
+          <div class="row gy-4">
+
+            <div class="col-md-6">
+              <label for="name-field" class="pb-2">Nom complet</label>
+              <input
+                type="text"
+                name="nom"
+                id="name-field"
+                class="form-control"
+                placeholder="Votre nom complet"
+                required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="email-field" class="pb-2">Adresse e-mail</label>
+              <input
+                type="email"
+                name="email"
+                id="email-field"
+                class="form-control"
+                placeholder="exemple@email.com"
+                required>
+            </div>
+
+            <div class="col-md-12">
+              <label for="subject-field" class="pb-2">Sujet</label>
+              <input
+                type="text"
+                name="sujet"
+                id="subject-field"
+                class="form-control"
+                placeholder="Objet de votre message"
+                required>
+            </div>
+
+            <div class="col-md-12">
+              <label for="message-field" class="pb-2">Votre message</label>
+              <textarea
+                class="form-control"
+                name="message"
+                id="message-field"
+                rows="6"
+                placeholder="Écrivez votre message ici..."
+                required></textarea>
+            </div>
+
+            <div class="col-md-12 text-center">
+              <button type="submit">Envoyer le message</button>
+            </div>
+
+          </div>
+
+        </form>
+
+      </div>
+      <!-- Fin du formulaire -->
+
+    </div>
+
+  </div>
+
+</section>
+<!-- Fin Contact Section -->
+
+
+</main>
+
+<footer id="footer" class="footer">
+
+    <div class="container footer-top">
+        <div class="row gy-4">
+
+            <!-- Présentation de la plateforme -->
+            <div class="col-lg-4 col-md-6 footer-about">
+
+                <a href="#accueil" class="d-flex align-items-center">
+                    <span class="sitename">GestionStagesEmploi</span>
+                </a>
+
+                <p class="mt-3">
+                    Votre plateforme dédiée aux stages et à l'emploi.
+                    Découvrez des opportunités professionnelles et
+                    connectez les entreprises aux talents de demain.
+                </p>
+
+                <div class="footer-contact pt-2">
+                    <p><strong>Localisation :</strong> <span>Sénégal</span></p>
+                    <p><strong>Email :</strong>
+                        <span>contact@gestionstagesemploi.com</span>
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Liens utiles -->
+            <div class="col-lg-2 col-md-6 footer-links">
+
+                <h4>Liens utiles</h4>
+
+                <ul>
+                    <li>
+                        <i class="bi bi-chevron-right"></i>
+                        <a href="#accueil">Accueil</a>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-chevron-right"></i>
+                        <a href="#apropos">À propos</a>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-chevron-right"></i>
+                        <a href="#offres">Nos offres</a>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-chevron-right"></i>
+                        <a href="#entreprises">Entreprises</a>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-chevron-right"></i>
+                        <a href="#contact">Contact</a>
+                    </li>
+                </ul>
+
+            </div>
+
+            <!-- Accès rapides -->
+            <div class="col-lg-2 col-md-6 footer-links">
+
+                <h4>Accès rapides</h4>
+
+                <ul>
+                    <li>
+                        <i class="bi bi-chevron-right"></i>
+                        <a href="{% url 'liste_offres' %}">Consulter les offres</a>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-chevron-right"></i>
+                        <a href="{% url 'choix_inscription' %}">Créer un compte</a>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-chevron-right"></i>
+                        <a href="{% url 'connexion' %}">Se connecter</a>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-chevron-right"></i>
+                        <a href="#entreprises">Espace entreprises</a>
+                    </li>
+                </ul>
+
+            </div>
+
+            <!-- Réseaux sociaux -->
+            <div class="col-lg-4 col-md-6">
+
+                <h4>Restons connectés</h4>
+
+                <p>
+                    Suivez l'actualité de notre plateforme et découvrez
+                    de nouvelles opportunités de stage et d'emploi.
+                </p>
+
+                <div class="social-links d-flex">
+
+                    <!-- Remplacer les # par vos véritables liens -->
+                    <a href="#" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="container copyright text-center mt-4">
+
+        <p>
+            © {% now "Y" %}
+            <strong class="px-1 sitename">GestionStagesEmploi</strong>
+            <span>Tous droits réservés.</span>
+        </p>
+
+        <div class="credits">
+            Une plateforme pour construire votre avenir professionnel.
+        </div>
+
+    </div>
+
+</footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+    <!-- JavaScript Vendor Files -->
+    <script src="{% static 'arsha/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'arsha/assets/vendor/aos/aos.js' %}"></script>
+    <script src="{% static 'arsha/assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+    <script src="{% static 'arsha/assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+    <!-- Main JavaScript File -->
+    <script src="{% static 'arsha/assets/js/main.js' %}"></script>
+
+</body>
+
+</html>

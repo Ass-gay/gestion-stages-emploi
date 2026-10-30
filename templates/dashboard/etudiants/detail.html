@@ -1,0 +1,238 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Détails de l'étudiant | GestionStagesEmploi{% endblock %}
+
+{% block page_title %}Profil de l'étudiant{% endblock %}
+
+{% block page_description %}
+Consultez les informations du profil étudiant.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        overflow: hidden;
+        max-width: 850px;
+    }
+
+    .profile-header {
+        padding: 30px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: linear-gradient(135deg, #5B21B6, #8B5CF6);
+        color: white;
+    }
+
+    .profile-avatar {
+        width: 76px;
+        height: 76px;
+        border-radius: 20px;
+        display: grid;
+        place-items: center;
+        background: rgba(255,255,255,.2);
+        border: 1px solid rgba(255,255,255,.35);
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .profile-name {
+        font-size: 22px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-subtitle {
+        margin-top: 7px;
+        font-size: 13px;
+        opacity: .85;
+    }
+
+    .profile-body {
+        padding: 28px;
+    }
+
+    .section-title {
+        font-size: 15px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: #0F172A;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .info-item {
+        padding: 17px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        min-width: 0;
+    }
+
+    .info-label {
+        color: #64748B;
+        font-size: 11px;
+        margin-bottom: 9px;
+    }
+
+    .info-value {
+        color: #0F172A;
+        font-size: 13px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 16px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-primary {
+        background: #7C3AED;
+        color: white;
+    }
+
+    .btn-secondary {
+        background: #F1F5F9;
+        color: #334155;
+    }
+
+    .btn-danger {
+        background: #FEE2E2;
+        color: #B91C1C;
+    }
+
+    @media (max-width: 600px) {
+        .profile-header,
+        .profile-body {
+            padding: 20px;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-name {
+            font-size: 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-card">
+
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ etudiant.utilisateur.username|first|upper }}
+        </div>
+
+        <div>
+            <h2 class="profile-name">
+                {{ etudiant.utilisateur.username }}
+            </h2>
+
+            <p class="profile-subtitle">
+                Profil étudiant · {{ etudiant.niveau }}
+            </p>
+        </div>
+    </div>
+
+    <div class="profile-body">
+
+        <h3 class="section-title">
+            <i class="bi bi-person-vcard" style="color:#7C3AED;"></i>
+            Informations personnelles et académiques
+        </h3>
+
+        <div class="info-grid">
+
+            <div class="info-item">
+                <div class="info-label">Nom d'utilisateur</div>
+                <div class="info-value">
+                    {{ etudiant.utilisateur.username }}
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Adresse e-mail</div>
+                <div class="info-value">
+                    {{ etudiant.utilisateur.email|default:"Non renseignée" }}
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Formation</div>
+                <div class="info-value">
+                    {{ etudiant.formation }}
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Niveau d'études</div>
+                <div class="info-value">
+                    {{ etudiant.niveau }}
+                </div>
+            </div>
+
+            <div class="info-item" style="grid-column: 1 / -1;">
+                <div class="info-label">Établissement</div>
+                <div class="info-value">
+                    {{ etudiant.etablissement }}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="profile-actions">
+
+            <a href="{% url 'gestion_etudiants' %}"
+               class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i>
+                Retour à la liste
+            </a>
+
+            <a href="{% url 'modifier_etudiant' etudiant.id %}"
+               class="btn btn-primary">
+                <i class="bi bi-pencil-square"></i>
+                Modifier le profil
+            </a>
+
+            <a href="{% url 'supprimer_etudiant' etudiant.id %}"
+               class="btn btn-danger">
+                <i class="bi bi-trash"></i>
+                Supprimer le profil
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

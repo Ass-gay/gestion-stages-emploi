@@ -1,0 +1,561 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Détails de la candidature{% endblock %}
+
+{% block page_title %}Détails de la candidature{% endblock %}
+
+{% block page_description %}
+Consultez les informations du candidat et de l'offre.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .detail-page {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .detail-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 22px;
+        color: #7c3aed;
+        text-decoration: none;
+        font-weight: 650;
+        font-size: 14px;
+    }
+
+    .detail-back:hover {
+        color: #6d28d9;
+    }
+
+    .detail-hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 28px;
+        margin-bottom: 22px;
+        background: linear-gradient(135deg, #171b35, #31205b);
+        border-radius: 18px;
+        color: #fff;
+        box-shadow: 0 10px 28px rgba(23, 27, 53, .13);
+    }
+
+    .candidate-profile {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .candidate-avatar {
+        width: 66px;
+        height: 66px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 18px;
+        background: #7c3aed;
+        color: #fff;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .candidate-profile h2 {
+        margin: 0 0 7px;
+        color: #fff;
+        font-size: 22px;
+    }
+
+    .candidate-profile p {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 13px;
+    }
+
+    .detail-status {
+        display: inline-block;
+        padding: 9px 14px;
+        border-radius: 25px;
+        font-size: 12px;
+        font-weight: 750;
+        white-space: nowrap;
+    }
+
+    .status-soumise {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .status-en_etude {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .status-acceptee {
+        background: #d1fae5;
+        color: #047857;
+    }
+
+    .status-refusee {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+        gap: 22px;
+        align-items: start;
+    }
+
+    .detail-card {
+        background: #fff;
+        border: 1px solid #e8eaf2;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 22px;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, .035);
+    }
+
+    .detail-card-header {
+        padding: 20px 23px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .detail-card-header h3 {
+        margin: 0;
+        color: #0f172a;
+        font-size: 16px;
+        font-weight: 750;
+    }
+
+    .detail-card-body {
+        padding: 23px;
+    }
+
+    .detail-field {
+        margin-bottom: 22px;
+    }
+
+    .detail-field:last-child {
+        margin-bottom: 0;
+    }
+
+    .detail-label {
+        display: block;
+        margin-bottom: 7px;
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+    }
+
+    .detail-value {
+        color: #334155;
+        font-size: 14px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-value a {
+        color: #7c3aed;
+        text-decoration: none;
+    }
+
+    .detail-value a:hover {
+        text-decoration: underline;
+    }
+
+    .detail-divider {
+        height: 1px;
+        margin: 20px 0;
+        background: #edf0f5;
+    }
+
+    .motivation-content {
+        padding: 18px;
+        border: 1px solid #eee8fb;
+        border-radius: 12px;
+        background: #faf8ff;
+        color: #475569;
+        font-size: 14px;
+        line-height: 1.9;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .motivation-empty {
+        padding: 20px;
+        border: 1px dashed #d8d3e8;
+        border-radius: 12px;
+        text-align: center;
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    .offer-title {
+        color: #7c3aed;
+        font-size: 18px;
+        font-weight: 750;
+        margin-bottom: 18px;
+        line-height: 1.5;
+    }
+
+    .detail-status-form select {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid #dfe3eb;
+        border-radius: 9px;
+        background: #fff;
+        color: #334155;
+        margin: 10px 0 14px;
+    }
+
+    .detail-primary-btn {
+        width: 100%;
+        min-height: 44px;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 15px;
+        background: #7c3aed;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .detail-primary-btn:hover {
+        background: #6d28d9;
+    }
+
+    .detail-secondary-btn {
+        display: block;
+        margin-top: 12px;
+        padding: 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+        text-align: center;
+        color: #475569;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    .detail-secondary-btn:hover {
+        background: #f8fafc;
+    }
+
+    @media (max-width: 850px) {
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .detail-hero {
+            padding: 20px;
+        }
+
+        .candidate-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+        }
+
+        .candidate-profile h2 {
+            font-size: 17px;
+        }
+
+        .detail-card-body {
+            padding: 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="detail-page">
+
+    <a href="{% url 'gestion_candidatures_admin' %}" class="detail-back">
+        ← Retour aux candidatures
+    </a>
+
+    <section class="detail-hero">
+
+        <div class="candidate-profile">
+
+            <div class="candidate-avatar">
+                {{ candidature.etudiant.utilisateur.first_name|first|upper|default:candidature.etudiant.utilisateur.username|first|upper }}
+            </div>
+
+            <div>
+                <h2>
+                    {{ candidature.etudiant.utilisateur.get_full_name|default:candidature.etudiant.utilisateur.username }}
+                </h2>
+
+                <p>
+                    Candidature n° {{ candidature.id }}
+                    · Déposée le {{ candidature.date_candidature|date:"d/m/Y à H:i" }}
+                </p>
+            </div>
+
+        </div>
+
+        <span class="detail-status status-{{ candidature.statut }}">
+            {{ candidature.get_statut_display }}
+        </span>
+
+    </section>
+
+    <div class="detail-grid">
+
+        <div>
+
+            <!-- Informations du candidat -->
+            <section class="detail-card">
+
+                <div class="detail-card-header">
+                    <h3>👤 Informations du candidat</h3>
+                </div>
+
+                <div class="detail-card-body">
+
+                    <div class="detail-field">
+                        <span class="detail-label">Nom complet</span>
+                        <div class="detail-value">
+                            {{ candidature.etudiant.utilisateur.get_full_name|default:candidature.etudiant.utilisateur.username }}
+                        </div>
+                    </div>
+
+                    <div class="detail-field">
+                        <span class="detail-label">Nom d'utilisateur</span>
+                        <div class="detail-value">
+                            {{ candidature.etudiant.utilisateur.username }}
+                        </div>
+                    </div>
+
+                    <div class="detail-field">
+                        <span class="detail-label">Adresse e-mail</span>
+                        <div class="detail-value">
+                            <a href="mailto:{{ candidature.etudiant.utilisateur.email }}">
+                                {{ candidature.etudiant.utilisateur.email|default:"Non renseignée" }}
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="detail-divider"></div>
+
+                    <div class="detail-field">
+                        <span class="detail-label">Formation</span>
+                        <div class="detail-value">
+                            {{ candidature.etudiant.formation|default:"Non renseignée" }}
+                        </div>
+                    </div>
+
+                    <div class="detail-field">
+                        <span class="detail-label">Niveau d'études</span>
+                        <div class="detail-value">
+                            {{ candidature.etudiant.niveau|default:"Non renseigné" }}
+                        </div>
+                    </div>
+
+                    <div class="detail-field">
+                        <span class="detail-label">Établissement</span>
+                        <div class="detail-value">
+                            {{ candidature.etudiant.etablissement|default:"Non renseigné" }}
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Lettre de motivation -->
+            <section class="detail-card">
+
+                <div class="detail-card-header">
+                    <h3>📝 Lettre de motivation</h3>
+                </div>
+
+                <div class="detail-card-body">
+
+                    {% if candidature.lettre_motivation %}
+                        <div class="motivation-content">{{ candidature.lettre_motivation }}</div>
+                    {% else %}
+                        <div class="motivation-empty">
+                            Aucune lettre de motivation n'a été renseignée.
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <div>
+
+            <!-- Informations de l'offre -->
+            <section class="detail-card">
+
+                <div class="detail-card-header">
+                    <h3>💼 Offre concernée</h3>
+                </div>
+
+                <div class="detail-card-body">
+
+                    <div class="offer-title">
+                        {{ candidature.offre.titre }}
+                    </div>
+
+                    <div class="detail-field">
+                        <span class="detail-label">Entreprise</span>
+                        <div class="detail-value">
+                            {{ candidature.offre.entreprise.nom_entreprise }}
+                        </div>
+                    </div>
+
+                    <div class="detail-field">
+                        <span class="detail-label">Type d'offre</span>
+                        <div class="detail-value">
+                            {{ candidature.offre.get_type_offre_display }}
+                        </div>
+                    </div>
+
+                    <div class="detail-field">
+                        <span class="detail-label">Lieu</span>
+                        <div class="detail-value">
+                            {{ candidature.offre.lieu|default:"Non renseigné" }}
+                        </div>
+                    </div>
+
+                    <div class="detail-field">
+                        <span class="detail-label">Date de publication</span>
+                        <div class="detail-value">
+                            {{ candidature.offre.date_publication|date:"d/m/Y" }}
+                        </div>
+                    </div>
+
+                    <div class="detail-field">
+                        <span class="detail-label">Date limite</span>
+                        <div class="detail-value">
+                            {{ candidature.offre.date_limite|date:"d/m/Y" }}
+                        </div>
+                    </div>
+
+                    <div class="detail-divider"></div>
+
+                    <div class="detail-field">
+                        <span class="detail-label">Description de l'offre</span>
+                        <div class="detail-value">
+                            {{ candidature.offre.description|default:"Aucune description disponible."|linebreaksbr }}
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Actions administratives sur la candidature -->
+            <section class="detail-card">
+
+                <div class="detail-card-header">
+                    <h3>⚙️ Décision sur la candidature</h3>
+                </div>
+
+                <div class="detail-card-body">
+
+                    <p style="color:#64748b;font-size:13px;line-height:1.7;margin-bottom:20px;">
+                        Choisissez une action pour mettre à jour le dossier du candidat.
+                        Une notification sera envoyée à l'étudiant après chaque changement.
+                    </p>
+
+                    <div style="margin-bottom:20px;">
+                        <span class="detail-label">Statut actuel</span>
+
+                        <span class="detail-status status-{{ candidature.statut }}">
+                            {{ candidature.get_statut_display }}
+                        </span>
+                    </div>
+
+                    <form
+                        method="POST"
+                        action="{% url 'changer_statut_candidature_admin' candidature.id %}"
+                    >
+                        {% csrf_token %}
+
+                        {% if candidature.statut != 'acceptee' %}
+                            <button
+                                type="submit"
+                                name="statut"
+                                value="acceptee"
+                                style="width:100%;padding:12px;margin-bottom:10px;border:0;border-radius:9px;background:#059669;color:white;font-weight:700;cursor:pointer;"
+                                onclick="return confirm('Confirmer l’acceptation de cette candidature ?');"
+                            >
+                                ✓ Accepter la candidature
+                            </button>
+                        {% endif %}
+
+                        {% if candidature.statut != 'en_etude' %}
+                            <button
+                                type="submit"
+                                name="statut"
+                                value="en_etude"
+                                style="width:100%;padding:12px;margin-bottom:10px;border:0;border-radius:9px;background:#d97706;color:white;font-weight:700;cursor:pointer;"
+                                onclick="return confirm('Placer cette candidature en cours d’étude ?');"
+                            >
+                                ◷ Mettre en étude
+                            </button>
+                        {% endif %}
+
+                        {% if candidature.statut != 'refusee' %}
+                            <button
+                                type="submit"
+                                name="statut"
+                                value="refusee"
+                                style="width:100%;padding:12px;margin-bottom:10px;border:0;border-radius:9px;background:#dc2626;color:white;font-weight:700;cursor:pointer;"
+                                onclick="return confirm('Confirmer le refus de cette candidature ?');"
+                            >
+                                ✕ Refuser la candidature
+                            </button>
+                        {% endif %}
+
+                        {% if candidature.statut != 'soumise' %}
+                            <button
+                                type="submit"
+                                name="statut"
+                                value="soumise"
+                                style="width:100%;padding:11px;border:1px solid #dbe1ea;border-radius:9px;background:#fff;color:#475569;font-weight:600;cursor:pointer;"
+                                onclick="return confirm('Remettre cette candidature au statut Soumise ?');"
+                            >
+                                ↺ Remettre au statut Soumise
+                            </button>
+                        {% endif %}
+
+                    </form>
+
+                    <a
+                        href="{% url 'gestion_candidatures_admin' %}"
+                        class="detail-secondary-btn"
+                    >
+                        ← Retour à la liste
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

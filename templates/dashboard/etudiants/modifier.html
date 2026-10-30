@@ -1,0 +1,277 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Modifier un étudiant | GestionStagesEmploi{% endblock %}
+
+{% block page_title %}Modifier un étudiant{% endblock %}
+
+{% block page_description %}
+Mettez à jour les informations académiques de cet étudiant.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .edit-card {
+        max-width: 850px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .edit-header {
+        padding: 26px 30px;
+        background: linear-gradient(135deg, #5B21B6, #8B5CF6);
+        color: white;
+    }
+
+    .edit-header h2 {
+        font-size: 21px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .edit-header p {
+        font-size: 13px;
+        opacity: .9;
+        margin: 0;
+    }
+
+    .edit-body {
+        padding: 30px;
+    }
+
+    .student-summary {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 17px;
+        margin-bottom: 28px;
+        background: #F5F3FF;
+        border: 1px solid #DDD6FE;
+        border-radius: 12px;
+    }
+
+    .student-avatar {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        background: #7C3AED;
+        color: white;
+        border-radius: 13px;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .student-name {
+        font-size: 14px;
+        font-weight: 800;
+        color: #0F172A;
+        margin-bottom: 5px;
+    }
+
+    .student-email {
+        font-size: 12px;
+        color: #64748B;
+        overflow-wrap: anywhere;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 9px;
+    }
+
+    .form-control {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 14px;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        background: white;
+        color: #0F172A;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+        transition: .2s;
+    }
+
+    .form-control:focus {
+        border-color: #8B5CF6;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, .12);
+    }
+
+    .form-help {
+        margin-top: 7px;
+        font-size: 11px;
+        color: #64748B;
+    }
+
+    .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+        padding-top: 24px;
+        border-top: 1px solid #E2E8F0;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 17px;
+        border: none;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-primary {
+        background: #7C3AED;
+        color: white;
+    }
+
+    .btn-secondary {
+        background: #F1F5F9;
+        color: #334155;
+    }
+
+    .error-message {
+        padding: 13px 15px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        background: #FEF2F2;
+        color: #B91C1C;
+        border: 1px solid #FECACA;
+        font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+        .edit-header,
+        .edit-body {
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="edit-card">
+
+    <div class="edit-header">
+        <h2>Modifier le profil étudiant</h2>
+        <p>Modifiez les informations académiques puis enregistrez.</p>
+    </div>
+
+    <div class="edit-body">
+
+        <div class="student-summary">
+            <div class="student-avatar">
+                {{ etudiant.utilisateur.username|first|upper }}
+            </div>
+
+            <div>
+                <div class="student-name">
+                    {{ etudiant.utilisateur.username }}
+                </div>
+                <div class="student-email">
+                    {{ etudiant.utilisateur.email|default:"E-mail non renseigné" }}
+                </div>
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="formation">Formation</label>
+                <input
+                    type="text"
+                    id="formation"
+                    name="formation"
+                    class="form-control"
+                    value="{{ etudiant.formation }}"
+                    maxlength="150"
+                    required
+                >
+                <div class="form-help">
+                    Exemple : Informatique de gestion.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="niveau">Niveau d'études</label>
+                <input
+                    type="text"
+                    id="niveau"
+                    name="niveau"
+                    class="form-control"
+                    value="{{ etudiant.niveau }}"
+                    maxlength="50"
+                    required
+                >
+                <div class="form-help">
+                    Exemple : Licence 3.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="etablissement">Établissement</label>
+                <input
+                    type="text"
+                    id="etablissement"
+                    name="etablissement"
+                    class="form-control"
+                    value="{{ etudiant.etablissement }}"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i>
+                    Enregistrer les modifications
+                </button>
+
+                <a
+                    href="{% url 'detail_etudiant' etudiant.id %}"
+                    class="btn btn-secondary"
+                >
+                    <i class="bi bi-arrow-left"></i>
+                    Annuler
+                </a>
+
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

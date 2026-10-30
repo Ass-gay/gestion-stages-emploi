@@ -1,0 +1,712 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connexion | GestionStages Emploi</title>
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Jost:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap et icônes -->
+    <link href="{% static 'arsha/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'arsha/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #37517e;
+            --secondary: #47b2e4;
+            --background: #f4f7fc;
+            --text: #444444;
+            --muted: #718096;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: "Roboto", sans-serif;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        /* Message de succès : fond vert */
+        .alert-success {
+            background-color: #d1e7dd !important;
+            color: #0f5132 !important;
+            border: 1px solid #a3cfbb !important;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        /* Message d'erreur : fond rouge */
+        .alert-danger {
+            background-color: #f8d7da !important;
+            color: #842029 !important;
+            border: 1px solid #f5c2c7 !important;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        h1, h2 {
+            font-family: "Jost", sans-serif;
+        }
+
+        /* En-tête */
+        .site-header {
+            background: var(--primary);
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            min-height: 85px;
+            margin: auto;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: white;
+            text-decoration: none;
+            font-family: "Jost", sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            line-height: 1.05;
+        }
+
+        .brand:hover {
+            color: white;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: var(--secondary);
+            font-size: 23px;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 4px;
+            color: var(--secondary);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 19px;
+            border-radius: 30px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .home-link:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Zone de connexion */
+        .login-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 20px;
+        }
+
+        .login-layout {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            overflow: hidden;
+            background: white;
+            border-radius: 22px;
+            box-shadow: 0 15px 55px rgba(55, 81, 126, 0.10);
+        }
+
+        /* Panneau de présentation */
+        .login-aside {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 50px 38px;
+            overflow: hidden;
+            color: white;
+            background: var(--primary);
+        }
+
+        .login-aside::before,
+        .login-aside::after {
+            position: absolute;
+            content: "";
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            pointer-events: none;
+        }
+
+        .login-aside::before {
+            width: 260px;
+            height: 260px;
+            top: -100px;
+            right: -100px;
+        }
+
+        .login-aside::after {
+            width: 190px;
+            height: 190px;
+            bottom: -85px;
+            left: -75px;
+        }
+
+        .aside-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+            border-radius: 18px;
+            background: rgba(71, 178, 228, 0.18);
+            color: var(--secondary);
+            font-size: 36px;
+        }
+
+        .login-aside h2 {
+            margin-bottom: 18px;
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .login-aside p {
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 17px;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 14px;
+        }
+
+        .benefit i {
+            color: var(--secondary);
+            font-size: 19px;
+        }
+
+        /* Formulaire */
+        .login-form-area {
+            padding: 50px 45px;
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading .eyebrow {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: #2398c9;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .form-heading h1 {
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .form-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .alert-error {
+            margin-bottom: 22px;
+            padding: 13px 15px;
+            border: 1px solid #fecaca;
+            border-radius: 9px;
+            background: #fef2f2;
+            color: #b91c1c;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 9px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        .field input {
+            width: 100%;
+            height: 52px;
+            padding: 12px 45px 12px 45px;
+            border: 1px solid #dce4ef;
+            border-radius: 9px;
+            outline: none;
+            background: #fbfcfe;
+            color: #334155;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .field input:focus {
+            border-color: var(--secondary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(71, 178, 228, 0.12);
+        }
+
+        .field input::placeholder {
+            color: #a0aaba;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 14px;
+            transform: translateY(-50%);
+            padding: 5px;
+            border: none;
+            background: transparent;
+            color: #7b8798;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary);
+        }
+
+        .field-error {
+            margin-top: 7px;
+            color: #dc2626;
+            font-size: 12px;
+        }
+
+        .login-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 5px 0 25px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .remember-note {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .remember-note i {
+            color: #16a36a;
+        }
+
+        .login-button {
+            width: 100%;
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: none;
+            border-radius: 9px;
+            background: var(--secondary);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .login-button:hover {
+            background: var(--primary);
+            box-shadow: 0 7px 18px rgba(55, 81, 126, 0.18);
+        }
+
+        .security-note {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+            color: #8490a1;
+            font-size: 12px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .security-note i {
+            color: #16a36a;
+        }
+
+        /* Pied de page */
+        .site-footer {
+            padding: 20px;
+            background: white;
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .site-footer p {
+            margin: 0;
+        }
+
+        .site-footer span {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        @media (max-width: 800px) {
+            .login-layout {
+                max-width: 550px;
+                grid-template-columns: 1fr;
+            }
+
+            .login-aside {
+                padding: 32px;
+            }
+
+            .login-aside h2 {
+                font-size: 28px;
+            }
+
+            .aside-icon {
+                width: 58px;
+                height: 58px;
+                margin-bottom: 18px;
+                font-size: 28px;
+            }
+
+            .login-form-area {
+                padding: 35px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-inner {
+                padding: 13px 15px;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .brand-icon {
+                width: 39px;
+                height: 39px;
+                font-size: 20px;
+            }
+
+            .home-link {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+            .login-section {
+                padding: 30px 13px;
+            }
+
+            .login-aside {
+                padding: 27px 23px;
+            }
+
+            .login-form-area {
+                padding: 30px 22px;
+            }
+
+            .form-heading h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- En-tête -->
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a href="{% url 'accueil' %}" class="brand">
+                <span class="brand-icon">
+                    <i class="bi bi-briefcase-fill"></i>
+                </span>
+
+                <span>
+                    GestionStages
+                    <small>Emploi</small>
+                </span>
+            </a>
+
+            <a href="{% url 'accueil' %}" class="home-link">
+                <i class="bi bi-house-door"></i>
+                Retour à l'accueil
+            </a>
+
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="login-section">
+
+        <div class="login-layout">
+
+            <!-- Présentation -->
+            <aside class="login-aside">
+
+                <div class="aside-icon">
+                    <i class="bi bi-person-check"></i>
+                </div>
+
+                <h2>Bienvenue sur votre plateforme</h2>
+
+                <p>
+                    Connectez-vous pour accéder à votre espace personnel,
+                    suivre vos candidatures et découvrir de nouvelles
+                    opportunités de stage et d'emploi.
+                </p>
+
+                <div class="benefit">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Suivez vos candidatures en temps réel</span>
+                </div>
+
+                <div class="benefit">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Recevez les mises à jour importantes</span>
+                </div>
+
+                <div class="benefit">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Accédez à votre espace personnel</span>
+                </div>
+
+            </aside>
+
+            <!-- Formulaire de connexion -->
+            <section class="login-form-area">
+
+                <div class="form-heading">
+                    <span class="eyebrow">Espace personnel</span>
+
+                    <h1>Connexion</h1>
+
+                    <p>
+                        Entrez vos identifiants pour continuer.
+                    </p>
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert-error" role="alert">
+                        {% for error in form.non_field_errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <!-- Nom d'utilisateur -->
+                    <div class="field">
+                        <label for="id_username">Nom d'utilisateur</label>
+
+                        <div class="input-wrapper">
+                            <i class="bi bi-person input-icon"></i>
+
+                            <input
+                                type="text"
+                                name="username"
+                                id="id_username"
+                                placeholder="Votre nom d'utilisateur"
+                                autocomplete="username"
+                                value="{{ form.username.value|default:'' }}"
+                                required
+                                autofocus
+                            >
+                        </div>
+
+                        {% for error in form.username.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Mot de passe -->
+                    <div class="field">
+                        <label for="id_password">Mot de passe</label>
+
+                        <div class="input-wrapper">
+                            <i class="bi bi-lock input-icon"></i>
+
+                            <input
+                                type="password"
+                                name="password"
+                                id="id_password"
+                                placeholder="Votre mot de passe"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Afficher le mot de passe"
+                                aria-pressed="false"
+                            >
+                                <i class="bi bi-eye" id="passwordIcon"></i>
+                            </button>
+                        </div>
+
+                        {% for error in form.password.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Préserver la redirection Django -->
+                    <input type="hidden" name="next" value="{{ next }}">
+
+                    <div class="login-options">
+                        <span class="remember-note">
+                            <i class="bi bi-shield-check"></i>
+                            Connexion sécurisée
+                        </span>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Se connecter
+                        <i class="bi bi-arrow-right-circle"></i>
+                    </button>
+
+                </form>
+
+                <div class="security-note">
+                    <i class="bi bi-lock-fill"></i>
+                    <span>
+                        Vos identifiants sont traités par le système
+                        d'authentification sécurisé de la plateforme.
+                    </span>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="site-footer">
+        <p>
+            &copy; {% now "Y" %}
+            <span>GestionStages Emploi</span>.
+            Tous droits réservés.
+        </p>
+    </footer>
+
+    <!-- Afficher ou masquer le mot de passe -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const passwordInput = document.getElementById("id_password");
+            const toggleButton = document.getElementById("togglePassword");
+            const passwordIcon = document.getElementById("passwordIcon");
+
+            if (passwordInput && toggleButton && passwordIcon) {
+                toggleButton.addEventListener("click", function () {
+                    const isHidden = passwordInput.type === "password";
+
+                    passwordInput.type = isHidden ? "text" : "password";
+                    passwordIcon.className = isHidden
+                        ? "bi bi-eye-slash"
+                        : "bi bi-eye";
+
+                    toggleButton.setAttribute(
+                        "aria-label",
+                        isHidden ? "Masquer le mot de passe" : "Afficher le mot de passe"
+                    );
+
+                    toggleButton.setAttribute(
+                        "aria-pressed",
+                        isHidden ? "true" : "false"
+                    );
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

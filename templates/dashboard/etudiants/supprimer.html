@@ -1,0 +1,194 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Supprimer un étudiant | GestionStagesEmploi{% endblock %}
+
+{% block page_title %}Supprimer un étudiant{% endblock %}
+
+{% block page_description %}
+Confirmation avant la suppression d'un profil étudiant.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .delete-card {
+        max-width: 650px;
+        margin: 30px auto;
+        padding: 35px;
+        background: #FFFFFF;
+        border: 1px solid #FECACA;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, .04);
+    }
+
+    .delete-icon {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 22px;
+        display: grid;
+        place-items: center;
+        background: #FEE2E2;
+        color: #DC2626;
+        border-radius: 22px;
+        font-size: 30px;
+    }
+
+    .delete-card h2 {
+        color: #0F172A;
+        font-size: 23px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .delete-description {
+        color: #64748B;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 22px;
+    }
+
+    .student-info {
+        padding: 18px;
+        margin-bottom: 24px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        text-align: left;
+    }
+
+    .student-info strong {
+        display: block;
+        color: #0F172A;
+        font-size: 15px;
+        margin-bottom: 7px;
+    }
+
+    .student-info span {
+        color: #64748B;
+        font-size: 12px;
+    }
+
+    .warning {
+        padding: 13px;
+        margin-bottom: 25px;
+        background: #FFF7ED;
+        color: #9A3412;
+        border: 1px solid #FED7AA;
+        border-radius: 10px;
+        font-size: 12px;
+        line-height: 1.7;
+        text-align: left;
+    }
+
+    .delete-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-cancel {
+        background: #F1F5F9;
+        color: #334155;
+    }
+
+    .btn-delete {
+        background: #DC2626;
+        color: #FFFFFF;
+    }
+
+    .btn-delete:hover {
+        background: #B91C1C;
+    }
+
+    @media (max-width: 600px) {
+        .delete-card {
+            margin: 15px auto;
+            padding: 22px;
+        }
+
+        .delete-actions {
+            flex-direction: column;
+        }
+
+        .delete-actions .btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="delete-card">
+
+    <div class="delete-icon">
+        <i class="bi bi-trash3"></i>
+    </div>
+
+    <h2>Confirmer la suppression</h2>
+
+    <p class="delete-description">
+        Voulez-vous vraiment supprimer le profil de cet étudiant ?
+        Vérifiez les informations ci-dessous avant de continuer.
+    </p>
+
+    <div class="student-info">
+        <strong>{{ etudiant.utilisateur.username }}</strong>
+        <span>{{ etudiant.utilisateur.email|default:"E-mail non renseigné" }}</span>
+        <br>
+        <span>Formation : {{ etudiant.formation }}</span>
+        <br>
+        <span>Niveau : {{ etudiant.niveau }}</span>
+    </div>
+
+    <div class="warning">
+        <i class="bi bi-exclamation-triangle"></i>
+        <strong>Attention :</strong>
+        cette opération supprimera le profil étudiant.
+        Le compte utilisateur Django sera conservé.
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="delete-actions">
+
+            <a href="{% url 'detail_etudiant' etudiant.id %}"
+               class="btn btn-cancel">
+                <i class="bi bi-arrow-left"></i>
+                Annuler
+            </a>
+
+            <button type="submit" class="btn btn-delete">
+                <i class="bi bi-trash3"></i>
+                Confirmer la suppression
+            </button>
+
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

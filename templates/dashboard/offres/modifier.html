@@ -1,0 +1,358 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Modifier une offre | GestionStagesEmploi{% endblock %}
+
+{% block page_title %}Modifier une offre{% endblock %}
+
+{% block page_description %}
+Mettez à jour les informations de cette offre de stage ou d'emploi.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .edit-page {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .edit-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .edit-subtitle {
+        color: #64748B;
+        font-size: 13px;
+        margin: 6px 0 0;
+    }
+
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 16px;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #475569;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .btn-back:hover {
+        background: #F8FAFC;
+        color: #7C3AED;
+        border-color: #C4B5FD;
+    }
+
+    .edit-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, .04);
+    }
+
+    .edit-card-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 25px;
+        background: linear-gradient(135deg, #F5F3FF, #FFFFFF);
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .edit-icon {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        background: #EDE9FE;
+        color: #7C3AED;
+        border-radius: 15px;
+        font-size: 23px;
+    }
+
+    .edit-card-header h3 {
+        margin: 0 0 6px;
+        color: #0F172A;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .edit-card-header p {
+        margin: 0;
+        color: #64748B;
+        font-size: 12px;
+    }
+
+    .edit-card-body {
+        padding: 30px;
+    }
+
+    .offer-summary {
+        padding: 16px 18px;
+        margin-bottom: 28px;
+        border: 1px solid #DDD6FE;
+        border-radius: 12px;
+        background: #FAF9FF;
+    }
+
+    .offer-summary-label {
+        margin-bottom: 5px;
+        color: #7C3AED;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .6px;
+    }
+
+    .offer-summary-title {
+        margin: 0;
+        color: #1E1B4B;
+        font-size: 15px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .form-field {
+        min-width: 0;
+    }
+
+    .form-field-full {
+        grid-column: 1 / -1;
+    }
+
+    .form-field label {
+        display: block;
+        margin-bottom: 9px;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: #0F172A;
+        font-family: inherit;
+        font-size: 13px;
+        outline: none;
+        transition: .2s ease;
+    }
+
+    .form-field textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+        border-color: #8B5CF6;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, .10);
+    }
+
+    .field-help {
+        display: block;
+        margin-top: 7px;
+        color: #64748B;
+        font-size: 11px;
+    }
+
+    .field-error {
+        margin-top: 7px;
+        color: #DC2626;
+        font-size: 11px;
+    }
+
+    .form-error {
+        padding: 13px 16px;
+        margin-bottom: 22px;
+        border: 1px solid #FECACA;
+        border-radius: 10px;
+        background: #FEF2F2;
+        color: #B91C1C;
+        font-size: 12px;
+    }
+
+    .edit-card-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 22px 30px;
+        background: #F8FAFC;
+        border-top: 1px solid #E2E8F0;
+    }
+
+    .btn-form {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .btn-save {
+        background: #7C3AED;
+        color: #FFFFFF;
+    }
+
+    .btn-save:hover {
+        background: #6D28D9;
+        color: #FFFFFF;
+        transform: translateY(-1px);
+        box-shadow: 0 5px 12px rgba(124, 58, 237, .2);
+    }
+
+    .btn-cancel {
+        background: #FFFFFF;
+        color: #475569;
+        border-color: #CBD5E1;
+    }
+
+    .btn-cancel:hover {
+        background: #F1F5F9;
+        color: #0F172A;
+    }
+
+    @media (max-width: 650px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-field-full {
+            grid-column: auto;
+        }
+
+        .edit-card-body {
+            padding: 20px;
+        }
+
+        .edit-card-footer {
+            padding: 18px 20px;
+        }
+
+        .edit-header {
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="edit-page">
+
+    <div class="edit-header">
+        <div>
+            <h2 style="margin:0;color:#0F172A;font-size:22px;font-weight:800;">
+                Modifier l'offre
+            </h2>
+            <p class="edit-subtitle">
+                Modifiez les informations puis enregistrez vos changements.
+            </p>
+        </div>
+
+        <a href="{% url 'gestion_offres' %}" class="btn-back">
+            <i class="bi bi-arrow-left"></i>
+            Retour aux offres
+        </a>
+    </div>
+
+    <div class="edit-card">
+
+        <div class="edit-card-header">
+            <div class="edit-icon">
+                <i class="bi bi-pencil-square"></i>
+            </div>
+
+            <div>
+                <h3>Informations de l'offre</h3>
+                <p>Les modifications seront enregistrées dans la base de données.</p>
+            </div>
+        </div>
+
+        <div class="edit-card-body">
+
+            <div class="offer-summary">
+                <div class="offer-summary-label">Offre en cours de modification</div>
+                <p class="offer-summary-title">{{ offre.titre }}</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if formulaire.non_field_errors %}
+                    <div class="form-error">
+                        {{ formulaire.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-grid">
+                    {% for field in formulaire %}
+                        <div class="form-field {% if field.name == 'description' %}form-field-full{% endif %}">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                {% if field.field.required %}
+                                    <span style="color:#DC2626;">*</span>
+                                {% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small class="field-help">{{ field.help_text }}</small>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="edit-card-footer" style="margin:30px -30px -30px;">
+                    <a href="{% url 'gestion_offres' %}" class="btn-form btn-cancel">
+                        <i class="bi bi-x-circle"></i>
+                        Annuler
+                    </a>
+
+                    <button type="submit" class="btn-form btn-save">
+                        <i class="bi bi-check-circle"></i>
+                        Enregistrer les modifications
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

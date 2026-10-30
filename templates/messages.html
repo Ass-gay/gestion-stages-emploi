@@ -1,0 +1,47 @@
+{% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <div class="message
+                {% if message.tags %}message-{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<style>
+    .messages {
+        margin: 15px 0;
+    }
+
+    .message {
+        padding: 12px 16px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        font-size: 15px;
+    }
+
+    .message-success {
+        background-color: #d1fae5;
+        color: #065f46;
+        border: 1px solid #10b981;
+    }
+
+    .message-error {
+        background-color: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #ef4444;
+    }
+
+    .message-warning {
+        background-color: #fef3c7;
+        color: #92400e;
+        border: 1px solid #f59e0b;
+    }
+
+    .message-info {
+        background-color: #dbeafe;
+        color: #1e40af;
+        border: 1px solid #3b82f6;
+    }
+</style>

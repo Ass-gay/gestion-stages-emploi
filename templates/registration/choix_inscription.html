@@ -1,0 +1,279 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Créer un compte | Gestion Stages & Emplois</title>
+
+    <link href="{% static 'arsha/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #37517e;
+            --secondary: #47b2e4;
+            --light: #f5f8fc;
+            --text: #444;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--light);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #fff;
+            padding: 18px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .brand {
+            color: var(--primary);
+            font-size: 23px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: var(--secondary);
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 65px 15px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .intro .badge {
+            background: #e4f5fd;
+            color: var(--primary);
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .intro h1 {
+            color: var(--primary);
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 800;
+            margin: 22px 0 12px;
+        }
+
+        .intro p {
+            color: #6c757d;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .account-card {
+            height: 100%;
+            background: #fff;
+            padding: 35px 30px;
+            border-radius: 18px;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 10px 35px rgba(55, 81, 126, 0.07);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .account-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(55, 81, 126, 0.13);
+        }
+
+        .icon-box {
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: #e8f7fd;
+            color: var(--secondary);
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+
+        .account-card h2 {
+            color: var(--primary);
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .account-card p {
+            color: #6c757d;
+            line-height: 1.8;
+            min-height: 58px;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0 30px;
+        }
+
+        .features li {
+            margin-bottom: 13px;
+            color: #555;
+        }
+
+        .features li span {
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 9px;
+        }
+
+        .btn-account {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-account:hover {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .footer {
+            padding: 22px 15px;
+            background: #fff;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 767px) {
+            .main-content {
+                padding: 40px 15px;
+            }
+
+            .account-card {
+                padding: 28px 23px;
+            }
+
+            .intro {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="{% url 'accueil' %}" class="brand">
+                Gestion <span>Stages & Emplois</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+
+            <div class="intro">
+                <span class="badge">INSCRIPTION GRATUITE</span>
+
+                <h1>Rejoignez notre plateforme</h1>
+
+                <p>
+                    Choisissez le type de compte qui correspond à votre profil
+                    pour commencer votre expérience.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+
+                <!-- Carte étudiant -->
+                <div class="col-lg-5 col-md-6">
+                    <div class="account-card">
+                        <div class="icon-box">🎓</div>
+
+                        <h2>Je suis étudiant</h2>
+
+                        <p>
+                            Développez votre carrière et trouvez des opportunités
+                            adaptées à votre formation.
+                        </p>
+
+                        <ul class="features">
+                            <li><span>✓</span> Consulter les offres de stage</li>
+                            <li><span>✓</span> Rechercher un emploi</li>
+                            <li><span>✓</span> Suivre vos candidatures</li>
+                        </ul>
+
+                        <a href="{% url 'inscription_etudiant' %}" class="btn-account">
+                            Créer un compte étudiant →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Carte entreprise -->
+                <div class="col-lg-5 col-md-6">
+                    <div class="account-card">
+                        <div class="icon-box">🏢</div>
+
+                        <h2>Je suis une entreprise</h2>
+
+                        <p>
+                            Trouvez des talents et simplifiez vos recrutements
+                            grâce à notre plateforme.
+                        </p>
+
+                        <ul class="features">
+                            <li><span>✓</span> Publier des offres de stage</li>
+                            <li><span>✓</span> Recruter des candidats</li>
+                            <li><span>✓</span> Gérer vos opportunités</li>
+                        </ul>
+
+                        <a href="{% url 'inscription_entreprise' %}" class="btn-account">
+                            Créer un compte entreprise →
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-4">
+                Vous avez déjà un compte ?
+                <a href="{% url 'connexion' %}" style="color: var(--primary); font-weight: 600;">
+                    Connectez-vous
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        © {% now "Y" %} Gestion Stages & Emplois — Tous droits réservés.
+    </footer>
+
+</body>
+</html>

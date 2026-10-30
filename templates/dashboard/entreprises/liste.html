@@ -1,0 +1,395 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Gestion des entreprises | GestionStagesEmploi{% endblock %}
+
+{% block page_title %}Gestion des entreprises{% endblock %}
+
+{% block page_description %}
+Consultez et gérez les entreprises inscrites sur la plateforme.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stats-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 25px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
+
+    .stats-label {
+        color: #64748B;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .stats-value {
+        color: #0F172A;
+        font-size: 32px;
+        font-weight: 800;
+    }
+
+    .stats-icon {
+        width: 55px;
+        height: 55px;
+        display: grid;
+        place-items: center;
+        background: #D1FAE5;
+        color: #059669;
+        border-radius: 14px;
+        font-size: 24px;
+    }
+
+    .content-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .card-header-custom {
+        padding: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .card-title {
+        color: #0F172A;
+        font-size: 17px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .search-form {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .search-input {
+        width: 240px;
+        max-width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #CBD5E1;
+        border-radius: 10px;
+        outline: none;
+        font-size: 12px;
+    }
+
+    .search-input:focus {
+        border-color: #8B5CF6;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, .1);
+    }
+
+    .btn-search {
+        padding: 12px 17px;
+        border: none;
+        border-radius: 10px;
+        background: #7C3AED;
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .companies-table {
+        width: 100%;
+        min-width: 760px;
+        border-collapse: collapse;
+    }
+
+    .companies-table thead {
+        background: #F8FAFC;
+    }
+
+    .companies-table th {
+        padding: 17px 20px;
+        color: #64748B;
+        font-size: 10px;
+        font-weight: 800;
+        text-align: left;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+
+    .companies-table td {
+        padding: 18px 20px;
+        border-top: 1px solid #F1F5F9;
+        color: #334155;
+        font-size: 12px;
+        vertical-align: middle;
+    }
+
+    .company-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .company-avatar {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: #D1FAE5;
+        color: #047857;
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .company-name {
+        color: #0F172A;
+        font-weight: 800;
+    }
+
+    .sector-badge {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        background: #EDE9FE;
+        color: #6D28D9;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .empty-state {
+        padding: 50px 20px;
+        text-align: center;
+        color: #64748B;
+    }
+
+    .empty-state i {
+        display: block;
+        margin-bottom: 15px;
+        font-size: 36px;
+        color: #A78BFA;
+    }
+
+    .empty-state h3 {
+        margin-bottom: 8px;
+        color: #0F172A;
+        font-size: 16px;
+    }
+
+    .table-footer {
+        padding: 18px 22px;
+        border-top: 1px solid #E2E8F0;
+        color: #64748B;
+        font-size: 12px;
+    }
+
+    /* Actions sur les entreprises */
+.actions-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    }
+
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .btn-view {
+        background: #DBEAFE;
+        color: #1D4ED8;
+    }
+
+    .btn-view:hover {
+        background: #BFDBFE;
+    }
+
+    .btn-edit {
+        background: #FEF3C7;
+        color: #92400E;
+    }
+
+    .btn-edit:hover {
+        background: #FDE68A;
+    }
+
+    .btn-delete {
+        background: #FEE2E2;
+        color: #B91C1C;
+    }
+
+    .btn-delete:hover {
+        background: #FECACA;
+    }
+
+    @media (max-width: 600px) {
+        .card-header-custom {
+            align-items: stretch;
+        }
+
+        .search-form {
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .btn-search {
+            flex: 1;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="stats-card">
+    <div>
+        <div class="stats-label">Nombre total d'entreprises</div>
+        <div class="stats-value">{{ total_entreprises }}</div>
+    </div>
+
+    <div class="stats-icon">
+        <i class="bi bi-buildings"></i>
+    </div>
+</div>
+
+<div class="content-card">
+
+    <div class="card-header-custom">
+        <h2 class="card-title">
+            <i class="bi bi-buildings" style="color:#7C3AED;"></i>
+            Liste des entreprises
+        </h2>
+
+        <form method="get" class="search-form">
+            <input
+                type="search"
+                name="q"
+                class="search-input"
+                placeholder="Rechercher une entreprise..."
+                value="{{ recherche }}"
+            >
+
+            <button type="submit" class="btn-search">
+                <i class="bi bi-search"></i>
+                Rechercher
+            </button>
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="companies-table">
+            <thead>
+                <tr>
+                    <th>Entreprise</th>
+                    <th>Secteur</th>
+                    <th>Adresse</th>
+                    <th>Téléphone</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for entreprise in entreprises %}
+                <tr>
+                    <td>
+                        <div class="company-cell">
+                            <div class="company-avatar">
+                                {{ entreprise.nom_entreprise|first|upper }}
+                            </div>
+
+                            <div class="company-name">
+                                {{ entreprise.nom_entreprise }}
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="sector-badge">
+                            {{ entreprise.secteur }}
+                        </span>
+                    </td>
+
+                    <td>{{ entreprise.adresse }}</td>
+
+                    <td>
+                        {{ entreprise.telephone|default:"Non renseigné" }}
+                    </td>
+
+                    <td>
+                        <div class="actions-cell">
+
+                            <a href="{% url 'detail_entreprise' entreprise.id %}"
+                            class="btn-action btn-view"
+                            title="Voir les détails">
+                                <i class="bi bi-eye"></i>
+                                Voir
+                            </a>
+
+                            <a href="{% url 'modifier_entreprise' entreprise.id %}"
+                            class="btn-action btn-edit"
+                            title="Modifier l'entreprise">
+                                <i class="bi bi-pencil-square"></i>
+                                Modifier
+                            </a>
+
+                            <a href="{% url 'supprimer_entreprise' entreprise.id %}"
+                            class="btn-action btn-delete"
+                            title="Supprimer l'entreprise">
+                                <i class="bi bi-trash"></i>
+                                Supprimer
+                            </a>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <i class="bi bi-buildings"></i>
+                            <h3>Aucune entreprise trouvée</h3>
+                            <p>
+                                Aucune entreprise ne correspond à votre recherche.
+                            </p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-footer">
+        {{ entreprises|length }} entreprise(s) affichée(s).
+    </div>
+
+</div>
+
+{% endblock %}

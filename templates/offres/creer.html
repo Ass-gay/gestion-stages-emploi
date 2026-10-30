@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Publier une offre | Gestion Stages & Emplois</title>
+
+    <style>
+        :root {
+            --primary: #37517e;
+            --primary-dark: #293e61;
+            --secondary: #47b2e4;
+            --light: #f4f7fc;
+            --white: #ffffff;
+            --text: #334155;
+            --muted: #718096;
+            --border: #e4ebf4;
+            --danger: #dc3545;
+            --success: #16a36a;
+            --shadow: 0 12px 35px rgba(55, 81, 126, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 3px 15px rgba(35, 57, 91, 0.04);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1600px;
+            min-height: 76px;
+            margin: auto;
+            padding: 12px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary);
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: var(--secondary);
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand-name span {
+            display: block;
+            margin-top: 3px;
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 18px;
+            color: white;
+            background: var(--secondary);
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        /* Contenu principal */
+        .page-container {
+            width: 100%;
+            max-width: 1600px;
+            margin: auto;
+            padding: 35px 40px 55px;
+        }
+
+        .breadcrumb {
+            margin-bottom: 22px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary);
+        }
+
+        .breadcrumb strong {
+            color: var(--primary);
+        }
+
+        /* En-tête */
+        .page-heading {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 30px;
+            padding: 34px;
+            color: white;
+            background: linear-gradient(
+                120deg,
+                var(--primary-dark),
+                var(--primary)
+            );
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .page-heading::after {
+            content: "";
+            position: absolute;
+            top: -100px;
+            right: 80px;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .heading-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .heading-label {
+            display: inline-block;
+            margin-bottom: 13px;
+            color: #aee8ff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 12px;
+            font-size: clamp(25px, 3vw, 34px);
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+
+        .page-heading p {
+            max-width: 720px;
+            margin: 0;
+            color: #e0e9f6;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .heading-icon {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+            width: 85px;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 24px;
+            font-size: 38px;
+        }
+
+        /* Carte du formulaire */
+        .form-card {
+            overflow: hidden;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-card-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-card-header h2 {
+            margin: 0 0 8px;
+            color: var(--primary);
+            font-size: 21px;
+        }
+
+        .form-card-header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        /* Formulaire Django */
+        .form-content form p {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin: 0 0 23px;
+        }
+
+        .form-content form label {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .form-content form input:not([type="checkbox"]):not([type="radio"]),
+        .form-content form select,
+        .form-content form textarea {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 15px;
+            color: var(--text);
+            background: #fbfcff;
+            border: 1px solid #dbe4f0;
+            border-radius: 9px;
+            outline: none;
+            font: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-content form textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .form-content form input:focus,
+        .form-content form select:focus,
+        .form-content form textarea:focus {
+            background: white;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(71, 178, 228, 0.15);
+        }
+
+        .form-content form .helptext {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .form-content form ul.errorlist {
+            margin: 0;
+            padding: 10px 13px;
+            color: #842029;
+            background: #f8d7da;
+            border-radius: 8px;
+            font-size: 12px;
+            list-style-position: inside;
+        }
+
+        /* Actions */
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 28px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .btn-primary {
+            color: white;
+            background: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            color: var(--primary);
+            background: #eef3fa;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #e1ebf7;
+        }
+
+        /* Messages Django */
+        .messages-container {
+            margin-bottom: 20px;
+        }
+
+        .messages-container .alert,
+        .messages-container .message,
+        .messages-container .success,
+        .messages-container .error {
+            margin-bottom: 10px;
+            padding: 13px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .messages-container .success {
+            color: #0f5132;
+            background: #d1e7dd;
+            border: 1px solid #a3cfbb;
+        }
+
+        .messages-container .error {
+            color: #842029;
+            background: #f8d7da;
+            border: 1px solid #f5c2c7;
+        }
+
+        /* Pied de page */
+        .page-footer {
+            padding: 22px 15px;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .page-footer strong {
+            color: var(--primary);
+        }
+
+        /* Tablettes */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 12px 20px;
+            }
+
+            .page-container {
+                padding: 25px 20px 35px;
+            }
+
+            .page-heading {
+                padding: 27px;
+            }
+
+            .heading-icon {
+                width: 65px;
+                height: 65px;
+                font-size: 30px;
+            }
+
+            .form-card-header,
+            .form-content {
+                padding: 24px;
+            }
+        }
+
+        /* Téléphones */
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 11px 14px;
+                gap: 10px;
+            }
+
+            .brand-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .brand-name {
+                font-size: 15px;
+            }
+
+            .nav-link {
+                padding: 10px 11px;
+                font-size: 11px;
+            }
+
+            .page-container {
+                padding: 20px 13px 30px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column-reverse;
+                gap: 16px;
+                padding: 23px 20px;
+                border-radius: 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .page-heading p {
+                font-size: 13px;
+            }
+
+            .heading-icon {
+                width: 55px;
+                height: 55px;
+                border-radius: 15px;
+                font-size: 26px;
+            }
+
+            .form-card-header,
+            .form-content {
+                padding: 20px 16px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="{% url 'accueil' %}" class="brand">
+                <span class="brand-icon">💼</span>
+
+                <span class="brand-name">
+                    GestionStages
+                    <span>Stages & Emplois</span>
+                </span>
+            </a>
+
+            <a href="{% url 'accueil' %}" class="nav-link">
+                🏠 Accueil
+            </a>
+
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <!-- Fil d'Ariane -->
+        <div class="breadcrumb">
+            <a href="{% url 'accueil' %}">Accueil</a>
+            &nbsp; / &nbsp;
+            <a href="{% url 'liste_offres' %}">Offres</a>
+            &nbsp; / &nbsp;
+            <strong>Publier une offre</strong>
+        </div>
+
+        <!-- En-tête de la page -->
+        <section class="page-heading">
+
+            <div class="heading-content">
+                <span class="heading-label">Espace entreprise</span>
+
+                <h1>Publier une offre de stage ou d'emploi</h1>
+
+                <p>
+                    Présentez votre opportunité, détaillez les missions
+                    et trouvez les candidats qui correspondent à vos besoins.
+                </p>
+            </div>
+
+            <div class="heading-icon" aria-hidden="true">
+                📋
+            </div>
+
+        </section>
+
+        <!-- Formulaire -->
+        <section class="form-card">
+
+            <div class="form-card-header">
+                <h2>Informations sur l'offre</h2>
+                <p>
+                    Remplissez les champs ci-dessous pour publier votre offre.
+                    Les informations saisies permettront aux candidats de
+                    mieux comprendre l'opportunité proposée.
+                </p>
+            </div>
+
+            <div class="form-content">
+
+                <!-- Messages de confirmation ou d'erreur -->
+                <div class="messages-container">
+                    {% include "messages.html" %}
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    {{ formulaire.as_p }}
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn btn-primary">
+                            📤 Publier l'offre
+                        </button>
+
+                        <a href="{% url 'liste_offres' %}"
+                           class="btn btn-secondary">
+                            ← Retour aux offres
+                        </a>
+
+                    </div>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
+        © {% now "Y" %} <strong>Gestion Stages & Emplois</strong>.
+        Tous droits réservés.
+    </footer>
+
+</body>
+</html>

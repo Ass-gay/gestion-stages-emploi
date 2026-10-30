@@ -1,0 +1,141 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Supprimer une entreprise | GestionStagesEmploi{% endblock %}
+
+{% block page_title %}Supprimer une entreprise{% endblock %}
+
+{% block page_description %}
+Vérifiez les conséquences avant de confirmer cette opération.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .delete-card {
+        max-width: 650px;
+        margin: 30px auto;
+        padding: 35px;
+        background: #FFFFFF;
+        border: 1px solid #FECACA;
+        border-radius: 18px;
+        text-align: center;
+    }
+
+    .delete-icon {
+        width: 75px;
+        height: 75px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 22px;
+        background: #FEE2E2;
+        color: #DC2626;
+        border-radius: 50%;
+        font-size: 32px;
+    }
+
+    .delete-title {
+        color: #991B1B;
+        font-size: 23px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .delete-description {
+        color: #64748B;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+
+    .warning-box {
+        padding: 18px;
+        margin-bottom: 25px;
+        background: #FFF7ED;
+        border: 1px solid #FED7AA;
+        border-radius: 12px;
+        color: #9A3412;
+        font-size: 13px;
+        line-height: 1.7;
+        text-align: left;
+    }
+
+    .delete-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .btn-confirm-delete {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        background: #DC2626;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .btn-confirm-delete:hover {
+        background: #B91C1C;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="delete-card">
+
+    <div class="delete-icon">
+        <i class="bi bi-exclamation-triangle"></i>
+    </div>
+
+    <h2 class="delete-title">Confirmer la suppression</h2>
+
+    <p class="delete-description">
+        Voulez-vous vraiment supprimer le profil de
+        <strong>{{ entreprise.nom_entreprise }}</strong> ?
+        Cette opération nécessite une attention particulière.
+    </p>
+
+    <div class="warning-box">
+        <strong>
+            <i class="bi bi-exclamation-circle"></i>
+            Attention !
+        </strong>
+
+        <p>
+            Cette suppression peut également supprimer le compte utilisateur
+            associé et les offres publiées par cette entreprise, selon les
+            relations définies dans les modèles Django.
+        </p>
+
+        <p style="margin-bottom:0;">
+            Vérifiez les données concernées avant de continuer.
+        </p>
+    </div>
+
+    <div class="delete-actions">
+
+        <form method="post">
+            {% csrf_token %}
+
+            <button type="submit" class="btn-confirm-delete">
+                <i class="bi bi-trash"></i>
+                Confirmer la suppression
+            </button>
+        </form>
+
+        <a href="{% url 'gestion_entreprises' %}"
+           class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Annuler
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

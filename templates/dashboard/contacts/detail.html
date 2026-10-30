@@ -1,0 +1,239 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Détail du message | Dashboard{% endblock %}
+
+{% block page_title %}Détail du message{% endblock %}
+{% block page_description %}Consultez les informations et le contenu du message reçu.{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-detail {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+    }
+
+    .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        background: #fff;
+        color: #334155;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .back-button:hover {
+        background: #F8FAFC;
+        color: #7C3AED;
+    }
+
+    .detail-card {
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, .04);
+    }
+
+    .detail-card-header {
+        padding: 26px 30px;
+        border-bottom: 1px solid #E2E8F0;
+        background: #FCFCFD;
+    }
+
+    .subject-label {
+        display: inline-block;
+        margin-bottom: 12px;
+        color: #7C3AED;
+        background: #F3E8FF;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+
+    .message-subject {
+        margin: 0;
+        color: #1E293B;
+        font-size: 25px;
+        font-weight: 750;
+        overflow-wrap: anywhere;
+    }
+
+    .detail-body {
+        padding: 30px;
+    }
+
+    .sender-info {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .info-item {
+        padding: 18px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        min-width: 0;
+    }
+
+    .info-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #64748B;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+
+    .info-value {
+        color: #1E293B;
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .info-value a {
+        color: #7C3AED;
+        text-decoration: none;
+    }
+
+    .message-section h3 {
+        margin: 0 0 14px;
+        color: #1E293B;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .message-content {
+        padding: 24px;
+        min-height: 180px;
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        color: #475569;
+        font-size: 15px;
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    @media (max-width: 640px) {
+        .detail-card-header,
+        .detail-body {
+            padding: 20px;
+        }
+
+        .sender-info {
+            grid-template-columns: 1fr;
+        }
+
+        .message-subject {
+            font-size: 21px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-detail">
+
+    <div class="detail-header">
+        <a href="{% url 'gestion_contacts' %}" class="back-button">
+            <i class="bi bi-arrow-left"></i>
+            Retour aux messages
+        </a>
+    </div>
+
+    <div class="detail-card">
+
+        <div class="detail-card-header">
+            <span class="subject-label">
+                <i class="bi bi-envelope-open"></i>
+                Message de contact
+            </span>
+
+            <h2 class="message-subject">{{ contact.sujet }}</h2>
+        </div>
+
+        <div class="detail-body">
+
+            <div class="sender-info">
+
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="bi bi-person"></i>
+                        Expéditeur
+                    </span>
+                    <div class="info-value">{{ contact.nom }}</div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="bi bi-envelope"></i>
+                        Adresse e-mail
+                    </span>
+                    <div class="info-value">
+                        <a href="mailto:{{ contact.email }}">
+                            {{ contact.email }}
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="bi bi-calendar3"></i>
+                        Date de réception
+                    </span>
+                    <div class="info-value">
+                        {{ contact.date_envoi|date:"d/m/Y à H:i" }}
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="bi bi-clipboard-check"></i>
+                        Statut
+                    </span>
+                    <div class="info-value">
+                        {% if contact.traite %}
+                            <span style="color:#059669;">Traité</span>
+                        {% else %}
+                            <span style="color:#D97706;">En attente</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="message-section">
+                <h3>
+                    <i class="bi bi-chat-left-text"></i>
+                    Contenu du message
+                </h3>
+
+                <div class="message-content">{{ contact.message }}</div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

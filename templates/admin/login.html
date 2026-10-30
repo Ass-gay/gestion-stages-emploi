@@ -1,0 +1,196 @@
+{% extends "admin/login.html" %}
+{% load static %}
+
+{% block title %}Connexion | Gestion des Stages et des Offres d'Emploi{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}">
+        Gestion des Stages et des Offres d'Emploi
+    </a>
+</div>
+{% endblock %}
+
+{% block content_title %}
+<h1>Bienvenue dans votre espace d'administration</h1>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<style>
+    :root {
+        --primary-color: #203E87;
+        --primary-hover: #172F6B;
+        --accent-color: #FFD93D;
+        --background-color: #F1F5F9;
+        --border-color: #D9E2EF;
+        --text-color: #1E293B;
+    }
+
+    /* Arrière-plan général */
+    body.login {
+        background: var(--background-color);
+        color: var(--text-color);
+    }
+
+    /* En-tête de l'administration */
+    #header {
+        background: var(--primary-color);
+        color: #FFFFFF;
+        padding: 16px 24px;
+    }
+
+    #site-name {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    #site-name a {
+        color: var(--accent-color);
+        text-decoration: none;
+    }
+
+    #site-name a:hover {
+        color: #FFFFFF;
+    }
+
+    /* Carte de connexion */
+    body.login #container {
+        width: 400px;
+        max-width: calc(100% - 32px);
+        margin: 7vh auto;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        background: #FFFFFF;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
+    }
+
+    /* Contenu du formulaire */
+    body.login #content {
+        padding: 30px;
+    }
+
+    body.login #content-main {
+        float: none;
+        width: 100%;
+    }
+
+    /* Titre */
+    body.login #content h1 {
+        margin: 0 0 24px;
+        color: var(--primary-color);
+        font-size: 23px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    /* Libellés */
+    body.login .form-row label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text-color);
+        font-weight: 600;
+    }
+
+    /* Champs de connexion */
+    body.login .form-row input {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 44px;
+        padding: 11px 13px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: #FFFFFF;
+        color: var(--text-color);
+        font-size: 14px;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    body.login .form-row input:focus {
+        border-color: var(--primary-color);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(32, 62, 135, 0.12);
+    }
+
+    /* Espacement entre les champs */
+    body.login .form-row {
+        padding: 0;
+        margin-bottom: 20px;
+        border: none;
+    }
+
+    /* Bouton de connexion */
+    body.login .submit-row {
+        padding: 0;
+        margin-top: 26px;
+        border: none;
+        background: transparent;
+        text-align: center;
+    }
+
+    body.login .submit-row input {
+        min-height: 44px;
+        padding: 11px 28px;
+        border: none;
+        border-radius: 8px;
+        background: var(--primary-color);
+        color: #FFFFFF;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    body.login .submit-row input:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+    }
+
+    body.login .submit-row input:focus-visible {
+        outline: 3px solid var(--accent-color);
+        outline-offset: 3px;
+    }
+
+    /* Messages d'erreur */
+    body.login .errornote {
+        margin-bottom: 20px;
+        padding: 12px 14px;
+        border: 1px solid #FCA5A5;
+        border-radius: 8px;
+        background: #FEF2F2;
+        color: #B91C1C;
+        line-height: 1.5;
+    }
+
+    body.login .errorlist {
+        color: #B91C1C;
+    }
+
+    /* Adaptation aux petits écrans */
+    @media (max-width: 480px) {
+        body.login #container {
+            width: auto;
+            max-width: none;
+            margin: 24px 16px;
+        }
+
+        body.login #content {
+            padding: 22px;
+        }
+
+        body.login #content h1 {
+            font-size: 21px;
+        }
+
+        #header {
+            padding: 14px 18px;
+        }
+
+        #site-name {
+            font-size: 17px;
+        }
+    }
+</style>
+{% endblock %}

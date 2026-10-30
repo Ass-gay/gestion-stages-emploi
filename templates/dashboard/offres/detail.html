@@ -1,0 +1,66 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Détails de l'offre | GestionStages{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Détails de l'offre</h1>
+    <p>Consultez toutes les informations relatives à cette offre.</p>
+</div>
+
+<div class="card" style="padding: 30px; margin-top: 25px;">
+
+    <div style="
+        background: linear-gradient(135deg, #5B21B6, #8B5CF6);
+        padding: 30px;
+        border-radius: 15px;
+        color: white;
+        margin-bottom: 25px;
+    ">
+        <h2 style="color: white; margin-bottom: 10px;">
+            {{ offre.titre }}
+        </h2>
+
+        <p style="margin: 0;">
+            {{ offre.entreprise.nom_entreprise }}
+        </p>
+    </div>
+
+    <h3>Informations générales</h3>
+
+    <div style="margin-top: 20px; line-height: 2.2;">
+        <p><strong>Type d'offre :</strong> {{ offre.get_type_offre_display }}</p>
+        <p><strong>Lieu :</strong> {{ offre.lieu }}</p>
+        <p><strong>Date de publication :</strong> {{ offre.date_publication|date:"d/m/Y" }}</p>
+        <p><strong>Date limite :</strong> {{ offre.date_limite|date:"d/m/Y" }}</p>
+        <p><strong>Statut :</strong> {{ offre.get_statut_display }}</p>
+    </div>
+
+    <hr style="margin: 25px 0;">
+
+    <h3>Description de l'offre</h3>
+
+    <div style="margin-top: 15px; line-height: 1.8; white-space: pre-line;">
+        {{ offre.description }}
+    </div>
+
+    <div style="margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap;">
+
+        <a href="{% url 'gestion_offres' %}"
+           class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Retour aux offres
+        </a>
+
+        <a href="{% url 'modifier_offre' offre.id %}"
+           class="btn btn-primary">
+            <i class="bi bi-pencil-square"></i>
+            Modifier l'offre
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

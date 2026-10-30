@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Confirmer la suppression | Gestion Stages & Emplois</title>
+
+    <style>
+        :root {
+            --primary: #37517e;
+            --primary-dark: #293e61;
+            --secondary: #47b2e4;
+            --light: #f4f7fc;
+            --white: #ffffff;
+            --text: #334155;
+            --muted: #718096;
+            --border: #e4ebf4;
+            --danger: #dc3545;
+            --danger-dark: #b42332;
+            --danger-light: #fff0f1;
+            --shadow: 0 10px 30px rgba(55, 81, 126, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--light);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 3px 15px rgba(35, 57, 91, 0.04);
+        }
+
+        .nav-container {
+            width: 100%;
+            min-height: 76px;
+            padding: 12px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary);
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: var(--secondary);
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand-name span {
+            display: block;
+            margin-top: 3px;
+            color: var(--secondary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 17px;
+            color: var(--primary);
+            background: #edf3fb;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover {
+            color: white;
+            background: var(--primary);
+        }
+
+        .nav-link.primary {
+            color: white;
+            background: var(--secondary);
+        }
+
+        .nav-link.primary:hover {
+            background: var(--primary);
+        }
+
+        /* Contenu pleine largeur */
+        .page-container {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            padding: 35px 5% 55px;
+        }
+
+        .breadcrumb {
+            margin-bottom: 22px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: var(--secondary);
+        }
+
+        .breadcrumb strong {
+            color: var(--primary);
+        }
+
+        /* En-tête */
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            margin-bottom: 28px;
+            padding: 32px;
+            color: white;
+            background: linear-gradient(
+                120deg,
+                var(--primary-dark),
+                var(--primary)
+            );
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #aee8ff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 12px;
+            font-size: clamp(25px, 3vw, 34px);
+            font-weight: 800;
+        }
+
+        .page-heading p {
+            max-width: 750px;
+            margin: 0;
+            color: #e0e9f6;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .heading-icon {
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 22px;
+            font-size: 35px;
+        }
+
+        /* Carte de confirmation */
+        .confirmation-card {
+            width: 100%;
+            padding: 35px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: var(--shadow);
+        }
+
+        .warning-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            color: var(--danger);
+            background: var(--danger-light);
+            border-radius: 18px;
+            font-size: 30px;
+        }
+
+        .confirmation-card h2 {
+            margin: 0 0 12px;
+            color: var(--primary);
+            font-size: 23px;
+        }
+
+        .confirmation-text {
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* Récapitulatif de l'offre */
+        .offer-summary {
+            margin: 25px 0;
+            padding: 22px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--danger);
+            border-radius: 10px;
+        }
+
+        .summary-label {
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .offer-title {
+            margin: 0;
+            overflow-wrap: anywhere;
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .warning-message {
+            margin: 22px 0 0;
+            padding: 15px 17px;
+            color: #842029;
+            background: var(--danger-light);
+            border: 1px solid #f5c2c7;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* Boutons */
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 46px;
+            padding: 13px 20px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-danger {
+            color: white;
+            background: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            color: var(--primary);
+            background: white;
+            border-color: var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #edf3fb;
+        }
+
+        /* Messages Django */
+        .messages-container {
+            width: 100%;
+            padding: 0 5%;
+        }
+
+        .messages-container .alert,
+        .messages-container .message,
+        .messages-container .success,
+        .messages-container .error {
+            margin: 15px 0;
+            padding: 14px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .messages-container .success {
+            color: #0f5132;
+            background: #d1e7dd;
+            border: 1px solid #a3cfbb;
+        }
+
+        .messages-container .error {
+            color: #842029;
+            background: #f8d7da;
+            border: 1px solid #f5c2c7;
+        }
+
+        /* Pied de page */
+        .page-footer {
+            padding: 24px 15px;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .page-footer strong {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 12px 20px;
+            }
+
+            .page-container {
+                padding: 25px 20px 40px;
+            }
+
+            .page-heading {
+                padding: 25px;
+            }
+
+            .heading-icon {
+                width: 65px;
+                height: 65px;
+                font-size: 28px;
+            }
+
+            .confirmation-card {
+                padding: 25px;
+            }
+
+            .messages-container {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .nav-container {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-actions {
+                width: 100%;
+            }
+
+            .nav-link {
+                flex: 1;
+                padding: 11px;
+                font-size: 12px;
+            }
+
+            .page-container {
+                padding: 20px 13px 30px;
+            }
+
+            .page-heading {
+                align-items: flex-start;
+                flex-direction: column-reverse;
+                gap: 17px;
+                padding: 23px 20px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+
+            .heading-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 25px;
+            }
+
+            .confirmation-card {
+                padding: 22px 17px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .messages-container {
+                padding: 0 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Messages Django -->
+    <div class="messages-container">
+        {% include "messages.html" %}
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="{% url 'accueil' %}" class="brand">
+                <span class="brand-icon">💼</span>
+
+                <span class="brand-name">
+                    GestionStages
+                    <span>Stages & Emplois</span>
+                </span>
+            </a>
+
+            <div class="nav-actions">
+                <a href="{% url 'espace_prive' %}" class="nav-link">
+                    ← Mon espace
+                </a>
+
+                <a href="{% url 'mes_offres' %}" class="nav-link primary">
+                    📋 Mes offres
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="page-container">
+
+        <div class="breadcrumb">
+            <a href="{% url 'accueil' %}">Accueil</a>
+            &nbsp; / &nbsp;
+            <a href="{% url 'mes_offres' %}">Mes offres</a>
+            &nbsp; / &nbsp;
+            <strong>Confirmation de suppression</strong>
+        </div>
+
+        <!-- En-tête -->
+        <section class="page-heading">
+
+            <div>
+                <span class="eyebrow">Espace entreprise</span>
+
+                <h1>Confirmer la suppression</h1>
+
+                <p>
+                    Vérifiez l'offre sélectionnée avant de confirmer sa
+                    suppression. Cette action peut avoir des conséquences
+                    sur les informations associées à cette offre.
+                </p>
+            </div>
+
+            <div class="heading-icon" aria-hidden="true">
+                🗑️
+            </div>
+
+        </section>
+
+        <!-- Confirmation -->
+        <section class="confirmation-card">
+
+            <div class="warning-icon" aria-hidden="true">
+                ⚠️
+            </div>
+
+            <h2>Êtes-vous sûr de vouloir supprimer cette offre ?</h2>
+
+            <p class="confirmation-text">
+                Vous êtes sur le point de supprimer l'offre suivante.
+                Prenez un instant pour vérifier son titre avant de continuer.
+            </p>
+
+            <div class="offer-summary">
+                <div class="summary-label">Offre concernée</div>
+
+                <h3 class="offer-title">
+                    {{ offre.titre }}
+                </h3>
+            </div>
+
+            <div class="warning-message">
+                <strong>Attention :</strong>
+                confirmez uniquement si vous souhaitez réellement supprimer
+                cette offre.
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger"
+                        onclick="return confirm('Confirmez-vous définitivement la suppression de cette offre ?');"
+                    >
+                        🗑️ Oui, supprimer cette offre
+                    </button>
+
+                    <a href="{% url 'mes_offres' %}" class="btn btn-secondary">
+                        ← Annuler et revenir à mes offres
+                    </a>
+
+                </div>
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="page-footer">
+        © {% now "Y" %} <strong>Gestion Stages & Emplois</strong>.
+        Tous droits réservés.
+    </footer>
+
+</body>
+</html>

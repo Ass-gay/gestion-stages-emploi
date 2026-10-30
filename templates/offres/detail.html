@@ -1,0 +1,268 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ offre.titre }} | GestionStagesEmploi</title>
+
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="{% static 'arsha/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'arsha/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+    <link href="{% static 'arsha/assets/css/main.css' %}" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f8fd;
+        }
+
+        #header {
+            background: #37517e !important;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            z-index: 997;
+        }
+
+        .detail-section {
+            padding: 140px 0 70px;
+            min-height: 75vh;
+        }
+
+        .detail-card {
+            background: white;
+            border: 1px solid #e5edf8;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 8px 30px rgba(30, 60, 100, 0.06);
+        }
+
+        .detail-card h1 {
+            color: #37517e;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .detail-card h2 {
+            color: #37517e;
+            font-size: 21px;
+            font-weight: 700;
+            margin: 30px 0 15px;
+        }
+
+        .offer-type {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 7px;
+            background: #e4f8fc;
+            color: #087f9c;
+            font-weight: 600;
+        }
+
+        .detail-info {
+            padding: 20px;
+            background: #f5f8fd;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        .detail-info i {
+            color: #47b2e4;
+            margin-right: 8px;
+        }
+
+        .offer-description {
+            white-space: pre-line;
+            line-height: 1.9;
+            color: #57708f;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 767px) {
+            .detail-section {
+                padding-top: 110px;
+            }
+
+            .detail-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body class="index-page">
+
+<!-- Menu principal -->
+<header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+        <a href="{% url 'accueil' %}" class="logo d-flex align-items-center me-auto">
+            <span class="brand-mark">
+                <i class="bi bi-briefcase-fill"></i>
+            </span>
+
+            <span class="brand-text">
+                <span class="brand-title">GestionStages</span>
+                <span class="brand-highlight">Emploi</span>
+            </span>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+            <ul>
+                <li><a href="{% url 'accueil' %}">Accueil</a></li>
+                <li><a href="{% url 'liste_offres' %}" class="active">Offres</a></li>
+                <li><a href="{% url 'accueil' %}#entreprises">Entreprises</a></li>
+                <li><a href="{% url 'accueil' %}#apropos">À propos</a></li>
+                <li><a href="{% url 'accueil' %}#contact">Contact</a></li>
+            </ul>
+
+            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+        {% if user.is_authenticated %}
+            <a class="btn-getstarted" href="{% url 'espace_prive' %}">
+                Mon espace
+            </a>
+        {% else %}
+            <a class="btn-getstarted" href="{% url 'inscription' %}">
+                Créer un compte
+            </a>
+        {% endif %}
+
+    </div>
+</header>
+
+<main class="main">
+
+    <section class="detail-section">
+        <div class="container">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="detail-card">
+
+                <a href="{% url 'liste_offres' %}" class="text-decoration-none">
+                    <i class="bi bi-arrow-left"></i>
+                    Retour aux offres
+                </a>
+
+                <div class="mt-4">
+                    <span class="offer-type">
+                        {{ offre.get_type_offre_display }}
+                    </span>
+
+                    <span class="badge bg-success ms-2">
+                        {{ offre.get_statut_display }}
+                    </span>
+                </div>
+
+                <h1>{{ offre.titre }}</h1>
+
+                <p class="text-muted">
+                    Publiée le {{ offre.date_publication|date:"d/m/Y" }}
+                </p>
+
+                <div class="row g-3 mt-3">
+
+                    <div class="col-md-4">
+                        <div class="detail-info">
+                            <i class="bi bi-building"></i>
+                            <strong>Entreprise</strong>
+                            <p class="mb-0 mt-2">
+                                {{ offre.entreprise.nom_entreprise }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="detail-info">
+                            <i class="bi bi-geo-alt"></i>
+                            <strong>Lieu</strong>
+                            <p class="mb-0 mt-2">{{ offre.lieu }}</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="detail-info">
+                            <i class="bi bi-calendar-check"></i>
+                            <strong>Date limite</strong>
+                            <p class="mb-0 mt-2">
+                                {{ offre.date_limite|date:"d/m/Y" }}
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h2>Description de l'offre</h2>
+
+                <div class="offer-description">
+                    {{ offre.description }}
+                </div>
+
+                <div class="action-buttons">
+
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'postuler' offre.id %}"
+                           class="btn btn-primary">
+                            <i class="bi bi-send"></i>
+                            Postuler à cette offre
+                        </a>
+                    {% else %}
+                        <a href="{% url 'connexion' %}?next={% url 'postuler' offre.id %}"
+                           class="btn btn-primary">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                            Connectez-vous pour postuler
+                        </a>
+                    {% endif %}
+
+                    <a href="{% url 'liste_offres' %}"
+                       class="btn btn-outline-primary">
+                        Voir toutes les offres
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer id="footer" class="footer">
+    <div class="container copyright text-center mt-4">
+        <p>
+            © {% now "Y" %}
+            <strong class="px-1">GestionStagesEmploi</strong>
+            <span>Tous droits réservés.</span>
+        </p>
+    </div>
+</footer>
+
+<a href="#" id="scroll-top"
+   class="scroll-top d-flex align-items-center justify-content-center">
+    <i class="bi bi-arrow-up-short"></i>
+</a>
+
+<script src="{% static 'arsha/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'arsha/assets/js/main.js' %}"></script>
+
+</body>
+</html>

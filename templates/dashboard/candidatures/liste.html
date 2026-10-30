@@ -1,0 +1,452 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Gestion des candidatures{% endblock %}
+
+{% block page_title %}Gestion des candidatures{% endblock %}
+
+{% block page_description %}
+Consultez et gérez les candidatures des étudiants.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .application-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .application-stat {
+        background: #fff;
+        border: 1px solid #e9eaf2;
+        border-radius: 15px;
+        padding: 22px;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, .04);
+    }
+
+    .application-stat .stat-label {
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .application-stat .stat-number {
+        color: #0f172a;
+        font-size: 28px;
+        font-weight: 750;
+    }
+
+    .application-stat .stat-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-bottom: 15px;
+        background: #f3e8ff;
+        color: #7c3aed;
+    }
+
+    .applications-card {
+        background: #fff;
+        border: 1px solid #e9eaf2;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, .04);
+    }
+
+    .applications-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 22px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .applications-toolbar h3 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .applications-filters {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .applications-filters input,
+    .applications-filters select {
+        min-height: 42px;
+        padding: 9px 12px;
+        border: 1px solid #dfe3eb;
+        border-radius: 9px;
+        background: #fff;
+        color: #334155;
+        outline: none;
+    }
+
+    .applications-filters input:focus,
+    .applications-filters select:focus {
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, .10);
+    }
+
+    .btn-application-search {
+        min-height: 42px;
+        border: none;
+        border-radius: 9px;
+        padding: 9px 16px;
+        background: #7c3aed;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .applications-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .applications-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 950px;
+    }
+
+    .applications-table th {
+        padding: 15px 18px;
+        text-align: left;
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 750;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        white-space: nowrap;
+    }
+
+    .applications-table td {
+        padding: 17px 18px;
+        border-bottom: 1px solid #edf0f5;
+        color: #475569;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+    .applications-table tbody tr:hover {
+        background: #faf8ff;
+    }
+
+    .candidate-name {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 4px;
+    }
+
+    .candidate-email {
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+    .application-status {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-soumise {
+        color: #1d4ed8;
+        background: #dbeafe;
+    }
+
+    .status-en_etude {
+        color: #92400e;
+        background: #fef3c7;
+    }
+
+    .status-acceptee {
+        color: #047857;
+        background: #d1fae5;
+    }
+
+    .status-refusee {
+        color: #b91c1c;
+        background: #fee2e2;
+    }
+
+    .application-status-form {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+    }
+
+    .application-status-form select {
+        max-width: 145px;
+        min-height: 36px;
+        padding: 6px;
+        border: 1px solid #dfe3eb;
+        border-radius: 8px;
+        font-size: 12px;
+    }
+
+    .btn-application-update {
+        min-height: 36px;
+        border: none;
+        border-radius: 8px;
+        padding: 7px 10px;
+        color: #fff;
+        background: #7c3aed;
+        font-size: 12px;
+        font-weight: 650;
+        cursor: pointer;
+    }
+
+    .btn-application-update:hover,
+    .btn-application-search:hover {
+        background: #6d28d9;
+    }
+
+    .applications-empty {
+        padding: 55px 20px !important;
+        text-align: center;
+    }
+
+    .applications-empty-icon {
+        font-size: 35px;
+        margin-bottom: 12px;
+    }
+
+    .applications-empty h4 {
+        color: #0f172a;
+        margin-bottom: 8px;
+    }
+
+    .applications-empty p {
+        color: #94a3b8;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .applications-toolbar {
+            align-items: stretch;
+        }
+
+        .applications-filters {
+            width: 100%;
+        }
+
+        .applications-filters input {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .applications-filters select {
+            flex: 1;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="application-stats">
+
+    <div class="application-stat">
+        <div class="stat-icon">📋</div>
+        <div class="stat-label">Total des candidatures</div>
+        <div class="stat-number">{{ total_candidatures }}</div>
+    </div>
+
+    <div class="application-stat">
+        <div class="stat-icon">📨</div>
+        <div class="stat-label">Soumises</div>
+        <div class="stat-number">{{ total_soumises }}</div>
+    </div>
+
+    <div class="application-stat">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-label">En cours d'étude</div>
+        <div class="stat-number">{{ total_en_etude }}</div>
+    </div>
+
+    <div class="application-stat">
+        <div class="stat-icon">✅</div>
+        <div class="stat-label">Acceptées</div>
+        <div class="stat-number">{{ total_acceptees }}</div>
+    </div>
+
+    <div class="application-stat">
+        <div class="stat-icon">❌</div>
+        <div class="stat-label">Refusées</div>
+        <div class="stat-number">{{ total_refusees }}</div>
+    </div>
+
+</div>
+
+<div class="applications-card">
+
+    <div class="applications-toolbar">
+
+        <h3>Liste des candidatures</h3>
+
+        <form method="GET" class="applications-filters">
+
+            <input
+                type="search"
+                name="q"
+                value="{{ recherche }}"
+                placeholder="Étudiant, offre, entreprise..."
+                aria-label="Rechercher une candidature"
+            >
+
+            <select name="statut" aria-label="Filtrer par statut">
+                <option value="">Tous les statuts</option>
+
+                {% for valeur, libelle in statuts_candidature %}
+                    <option
+                        value="{{ valeur }}"
+                        {% if statut_selectionne == valeur %}selected{% endif %}
+                    >
+                        {{ libelle }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn-application-search">
+                Rechercher
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="applications-table-wrapper">
+
+        <table class="applications-table">
+
+            <thead>
+                <tr>
+                    <th>Candidat</th>
+                    <th>Offre</th>
+                    <th>Entreprise</th>
+                    <th>Date de candidature</th>
+                    <th>Statut</th>
+                    <th>Modifier le statut</th>
+                    <th>Détails</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for candidature in candidatures %}
+
+                    <tr>
+
+                        <td>
+                            <div class="candidate-name">
+                                {{ candidature.etudiant.utilisateur.get_full_name|default:candidature.etudiant.utilisateur.username }}
+                            </div>
+
+                            <div class="candidate-email">
+                                {{ candidature.etudiant.utilisateur.email }}
+                            </div>
+                        </td>
+
+                        <td>
+                            <strong>{{ candidature.offre.titre }}</strong>
+                        </td>
+
+                        <td>
+                            {{ candidature.offre.entreprise.nom_entreprise }}
+                        </td>
+
+                        <td>
+                            {{ candidature.date_candidature|date:"d/m/Y H:i" }}
+                        </td>
+
+                        <td>
+                            <span class="application-status status-{{ candidature.statut }}">
+                                {{ candidature.get_statut_display }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <form
+                                method="POST"
+                                action="{% url 'changer_statut_candidature_admin' candidature.id %}"
+                                class="application-status-form"
+                            >
+
+                                {% csrf_token %}
+
+                                <select name="statut" aria-label="Nouveau statut">
+
+                                    {% for valeur, libelle in statuts_candidature %}
+                                        <option
+                                            value="{{ valeur }}"
+                                            {% if candidature.statut == valeur %}selected{% endif %}
+                                        >
+                                            {{ libelle }}
+                                        </option>
+                                    {% endfor %}
+
+                                </select>
+
+                                <button
+                                    type="submit"
+                                    class="btn-application-update"
+                                    onclick="return confirm('Confirmer le changement de statut ? Une notification sera envoyée à l’étudiant.');"
+                                >
+                                    Valider
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                        <td>
+                            <a
+                                href="{% url 'detail_candidature_admin' candidature.id %}"
+                                style="display:inline-block;padding:8px 12px;background:#f3e8ff;color:#7c3aed;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;"
+                            >
+                                Voir les détails
+                            </a>
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="applications-empty">
+                            <div class="applications-empty-icon">📭</div>
+                            <h4>Aucune candidature trouvée</h4>
+                            <p>
+                                Aucune candidature ne correspond à votre recherche.
+                                Essayez un autre terme ou un autre statut.
+                            </p>
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

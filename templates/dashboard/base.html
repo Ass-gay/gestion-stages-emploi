@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Administration | GestionStagesEmploi{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --sidebar-bg: #0F172A;
+            --primary: #7C3AED;
+            --primary-light: #A78BFA;
+            --background: #F8FAFC;
+            --surface: #FFFFFF;
+            --text: #1E293B;
+            --muted: #64748B;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --border: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .layout {
+            min-height: 100vh;
+        }
+
+        .logout-button {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: white;
+            padding: 26px 18px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 30px;
+            color: white;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            background: var(--primary);
+            font-size: 22px;
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.4;
+        }
+
+        .brand-subtitle {
+            color: #94A3B8;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .nav-label {
+            color: #64748B;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 15px 12px 10px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            margin: 3px 0;
+            border-radius: 10px;
+            color: #CBD5E1;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-link i {
+            font-size: 18px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: linear-gradient(135deg, #7C3AED, #6D28D9);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 25px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 10px;
+            border-top: 1px solid #334155;
+            margin-top: 20px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #DDD6FE;
+            color: #5B21B6;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        .profile-name {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .profile-role {
+            color: #94A3B8;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .main {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 76px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            gap: 20px;
+        }
+
+        .page-heading {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .page-description {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .site-link {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .content {
+            padding: 32px 35px;
+        }
+
+        .footer {
+            padding: 20px 35px;
+            color: var(--muted);
+            font-size: 11px;
+            border-top: 1px solid var(--border);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: transparent;
+            font-size: 25px;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.25s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .topbar {
+                padding: 0 20px;
+            }
+
+            .content {
+                padding: 25px 20px;
+            }
+
+            .footer {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-heading {
+                font-size: 15px;
+            }
+
+            .site-link {
+                font-size: 11px;
+            }
+
+            .topbar-right {
+                gap: 8px;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="{% url 'statistiques_dashboard' %}" class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <div>
+                <div class="brand-name">GestionStages</div>
+                <div class="brand-subtitle">Administration</div>
+            </div>
+        </a>
+
+        <div class="nav-label">Menu principal</div>
+
+        <a href="{% url 'statistiques_dashboard' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'statistiques_dashboard' %}active{% endif %}">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Tableau de bord</span>
+        </a>
+
+        <div class="nav-label">Gestion</div>
+
+        <a href="{% url 'gestion_etudiants' %}" class="nav-link">
+            <i class="bi bi-people-fill"></i>
+            <span>Étudiants</span>
+        </a>
+
+        <a href="{% url 'gestion_entreprises' %}" class="nav-link">
+            <i class="bi bi-buildings-fill"></i>
+            <span>Entreprises</span>
+        </a>
+
+        <a href="{% url 'gestion_offres' %}"
+            class="nav-link {% if request.resolver_match.url_name == 'gestion_offres' %}active{% endif %}">
+            <i class="bi bi-briefcase-fill"></i>
+            <span>Offres</span>
+        </a>
+
+        <a href="{% url 'gestion_candidatures_admin' %}" class="nav-link">
+            <i class="bi bi-file-earmark-text"></i>
+            <span>Candidatures</span>
+        </a>
+
+        <a href="{% url 'gestion_contacts' %}" class="nav-link">
+            <i class="bi bi-envelope-fill"></i>
+            <span>Messages</span>
+        </a>
+
+        <div class="nav-label">Raccourcis</div>
+
+        <a href="{% url 'admin:index' %}" class="nav-link">
+            <i class="bi bi-gear-fill"></i>
+            <span>Administration Django</span>
+        </a>
+
+        <a href="{% url 'accueil' %}" target="_blank" class="nav-link">
+            <i class="bi bi-globe"></i>
+            <span>Voir le site public</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <form method="post" action="{% url 'deconnexion' %}">
+                {% csrf_token %}
+                <button type="submit" class="nav-link logout-button">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Déconnexion</span>
+                </button>
+            </form>
+                        <div class="admin-profile">
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div>
+                    <div class="profile-name">{{ request.user.username }}</div>
+                    <div class="profile-role">Administrateur</div>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <h1 class="page-heading">{% block page_title %}Tableau de bord{% endblock %}</h1>
+                    <p class="page-description">{% block page_description %}Vue d'ensemble de la plateforme{% endblock %}</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <a href="{% url 'accueil' %}" target="_blank" class="site-link">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    Voir le site
+                </a>
+            </div>
+        </header>
+
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer class="footer">
+            &copy; {% now "Y" %} GestionStagesEmploi — Administration
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    menuToggle.addEventListener('click', function () {
+        sidebar.classList.toggle('open');
+    });
+
+    document.addEventListener('click', function (event) {
+        if (
+            window.innerWidth <= 900 &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            sidebar.classList.remove('open');
+        }
+    });
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>
